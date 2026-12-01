@@ -1650,8 +1650,8 @@ ON CONFLICT (course_id) DO NOTHING;
 -- ---- SEED: finance.vouchers ----
 INSERT INTO finance.vouchers (code, campaign_name, discount_percent, discount_amount, min_order_value, max_discount_amount, max_uses, current_uses, expires_at)
 VALUES
-    ('KHAI_GIANG_2026', 'Ưu đãi Khai giảng tháng 11/2026',     10,      0, 3000000, 1000000,  50, 1, '2026-11-30 23:59:59'),
-    ('GIOI_THIEU',      'Giảm 500K khi giới thiệu bạn bè',      0, 500000, 4000000,    NULL, 100, 0, '2026-12-31 23:59:59')
+    ('KHAI_GIANG_2026', 'Ưu đãi Khai giảng tháng 11/2026',     10,      0, 3000000, 1000000,  50, 1, CURRENT_TIMESTAMP + INTERVAL '30 days'),
+    ('GIOI_THIEU',      'Giảm 500K khi giới thiệu bạn bè',      0, 500000, 4000000,    NULL, 100, 0, CURRENT_TIMESTAMP + INTERVAL '60 days')
 ON CONFLICT (code) DO NOTHING;
 
 -- ---- SEED: finance.invoices (student_id = admission.users.id theo R-ID-1) ----

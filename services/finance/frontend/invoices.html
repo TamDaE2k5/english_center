@@ -188,6 +188,39 @@
     </div>
   </div>
 
+  <!-- Modal Thu tiền mặt tại quầy (PSE-FR-17) -->
+  <div class="modal-overlay" id="cashPaymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="heading-3">Thu Tiền Mặt Tại Quầy (PSE-FR-17)</h3>
+        <button class="modal-close" onclick="closeModal('cashPaymentModal')">&times;</button>
+      </div>
+      <form id="cashPaymentForm">
+        <div class="modal-body">
+          <input type="hidden" id="cashInvoiceId">
+          <div class="form-group">
+            <label class="label">Số tiền mặt thực thu (VND) *</label>
+            <input type="number" id="cashAmount" class="form-input" min="1000" step="10000" required>
+            <small id="cashRemainingHint" class="text-secondary"></small>
+          </div>
+          <div class="form-group">
+            <label class="label">Mã biên lai / Chứng từ duy nhất (receipt_number) *</label>
+            <input type="text" id="cashReceiptNumber" class="form-input" placeholder="VD: PT-2026-0089" required>
+            <small class="text-secondary">Mỗi mã biên lai chỉ được ghi nhận một lần — trùng mã bị chặn HTTP 409 (FIN_DUPLICATE_TRANSACTION)</small>
+          </div>
+          <div class="form-group">
+            <label class="label">Ghi chú</label>
+            <input type="text" id="cashNotes" class="form-input" value="Thu tiền mặt trực tiếp tại quầy">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('cashPaymentModal')">Đóng</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitCash">Xác nhận thu tiền mặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal VietQR & Gạch nợ -->
   <div class="modal-overlay" id="vietqrModal">
     <div class="modal">
@@ -419,26 +452,59 @@
       }
     });
 
-    async function payCash(invoiceId, remainingAmount) {
-      const inputAmt = prompt(`Nhập số tiền mặt thực thu tại quầy (Còn phải thu: ${formatCurrency(remainingAmount)}):`, remainingAmount);
-      if (inputAmt === null || !inputAmt.trim()) return;
-      const amount = parseFloat(inputAmt);
+    function payCash(invoiceId, remainingAmount) {
+      document.getElementById('cashInvoiceId').value = String(invoiceId);
+      document.getElementById('cashAmount').value = String(remainingAmount);
+      document.getElementById('cashRemainingHint').textContent = `Còn phải thu: ${formatCurrency(remainingAmount)}`;
+      document.getElementById('cashReceiptNumber').value = `PT-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
+      document.getElementById('cashNotes').value = 'Thu tiền mặt trực tiếp tại quầy';
+      document.getElementById('cashPaymentModal').classList.add('active');
+    }
+
+    document.getElementById('cashPaymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitCash');
+      const invoiceId = parseInt(document.getElementById('cashInvoiceId').value, 10);
+      const amount = parseFloat(document.getElementById('cashAmount').value);
+      const receiptNumber = document.getElementById('cashReceiptNumber').value.trim();
+      const notes = document.getElementById('cashNotes').value.trim();
+
       if (isNaN(amount) || amount <= 0) {
-        showToast('error', 'Số tiền thu phải lớn hơn 0');
+        showToast('error', 'Số tiền thu phải lớn hơn 0 (FIN_INVALID_AMOUNT)');
+        return;
+      }
+      if (!receiptNumber) {
+        showToast('error', 'Vui lòng nhập mã biên lai thu tiền mặt');
         return;
       }
 
+      setButtonLoading(btn, true, 'Xác nhận thu tiền mặt');
       try {
-        await apiPost('/api/finance/payments/cash', {
+        const res = await apiPost('/api/finance/payments/cash', {
           invoice_id: invoiceId,
           amount: amount,
-          notes: 'Thu tiền mặt trực tiếp tại quầy'
+          receipt_number: receiptNumber,
+          notes: notes || 'Thu tiền mặt trực tiếp tại quầy'
         });
-        showToast('success', 'Đã ghi nhận phiếu thu tiền mặt!');
+        const data = (res && res.data) ? res.data : {};
+        const cb = data.admission_callback || {};
+        if (data.invoice_status === 'PAID' && cb.attempted) {
+          if (cb.synced) {
+            showToast('success', `Đã tất toán hóa đơn (${receiptNumber}) & đồng bộ duyệt đơn sang Tuyển sinh (${cb.enrollment_status || 'APPROVED'})!`);
+          } else {
+            showToast('warning', `Đã ghi nhận phiếu thu (${receiptNumber}), nhưng đồng bộ Tuyển sinh đang chờ đối soát: ${cb.error || 'chưa phản hồi'}`);
+          }
+        } else {
+          showToast('success', `Đã ghi nhận phiếu thu tiền mặt ${receiptNumber} (Trạng thái: ${data.invoice_status || 'PARTIAL'})!`);
+        }
+        closeModal('cashPaymentModal');
         loadInvoices();
         if (financeCanManage()) loadBI();
-      } catch (e) {}
-    }
+      } catch (err) {
+      } finally {
+        setButtonLoading(btn, false, 'Xác nhận thu tiền mặt');
+      }
+    });
 
     async function showVietQR(invoiceId) {
       document.getElementById('vietqrModal').classList.add('active');

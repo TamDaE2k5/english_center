@@ -132,11 +132,18 @@ class PaymentCreate(BaseModel):
 
     invoice_id: int = Field(..., gt=0)
     installment_id: Optional[int] = Field(default=None, gt=0)
-    amount: float = Field(..., gt=0)
+    amount: float
     payment_method: str = "BANK_TRANSFER"
     transaction_ref: Optional[str] = None
     bank_transaction_id: Optional[str] = None
     notes: Optional[str] = None
+
+    @field_validator("amount")
+    @classmethod
+    def validate_positive_amount(cls, v: float) -> float:
+        if v <= 0:
+            raise ValueError("FIN_INVALID_AMOUNT: Số tiền thanh toán phải lớn hơn 0 (INV-FIN-01)")
+        return v
 
     @model_validator(mode="after")
     def validate_method(self) -> "PaymentCreate":
@@ -147,17 +154,25 @@ class PaymentCreate(BaseModel):
 
 
 class CashPaymentRequest(BaseModel):
-    """Schema ghi nhận thu tiền mặt tại quầy (CASH)."""
+    """Schema ghi nhận thu tiền mặt tại quầy (CASH - PSE-FR-17)."""
 
     invoice_id: Optional[int] = Field(default=None, gt=0)
     invoice_code: Optional[str] = None
     enrollment_id: Optional[int] = Field(default=None, gt=0)
     installment_id: Optional[int] = Field(default=None, gt=0)
-    amount: float = Field(..., gt=0)
+    amount: float
     receipt_number: Optional[str] = None
     transaction_ref: Optional[str] = None
+    transfer_reference: Optional[str] = None
     received_by_staff_id: Optional[int] = Field(default=None, gt=0)
     notes: Optional[str] = None
+
+    @field_validator("amount")
+    @classmethod
+    def validate_positive_amount(cls, v: float) -> float:
+        if v <= 0:
+            raise ValueError("FIN_INVALID_AMOUNT: Số tiền thu tiền mặt phải lớn hơn 0 (INV-FIN-01)")
+        return v
 
 
 class VietQRWebhookRequest(BaseModel):

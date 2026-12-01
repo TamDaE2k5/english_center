@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import logging
 import os
@@ -22,16 +23,35 @@ VIETQR_ACCOUNT_NO = os.getenv("VIETQR_ACCOUNT_NO", "0071000888999")
 VIETQR_ACCOUNT_NAME = os.getenv("VIETQR_ACCOUNT_NAME", "TRUNG TAM ANH NGU ENGLISH CENTER")
 
 
-def _notify_admission_payment_success(inv_row: dict, payment_row: dict):
+def _format_admission_local_datetime(paid_at_val) -> str:
     """
-    Gửi webhook thông báo thanh toán đủ hóa đơn sang Admission Service để tự động duyệt đơn (TASK-ADM-45).
-    Dùng event_id tất định theo payment_row['id'] để đảm bảo idempotency khi retry.
+    Chuẩn hóa paid_at sang chuỗi ISO-8601 không timezone (LocalDateTime UTC, giữ nguyên microsecond)
+    tương thích Jackson LocalDateTime của Admission Service và tránh lệch đồng hồ / làm tròn ngược (ISS-06/07).
+    """
+    now_utc_naive = datetime.now(timezone.utc).replace(tzinfo=None)
+    if isinstance(paid_at_val, datetime):
+        dt = paid_at_val.astimezone(timezone.utc).replace(tzinfo=None) if paid_at_val.tzinfo else paid_at_val
+    else:
+        dt = now_utc_naive
+    if dt > now_utc_naive:
+        dt = now_utc_naive
+    return dt.isoformat()
+
+
+def _notify_admission_payment_success(inv_row: dict, payment_row: dict) -> dict:
+    """
+    Gửi webhook thông báo thanh toán đủ hóa đơn sang Admission Service để tự động duyệt đơn (TASK-ADM-45, ISS-06/07).
+    Dùng event_id tất định theo payment_row['id'] để đảm bảo idempotency khi retry và trả về trạng thái đồng bộ rõ ràng.
     """
     enrollment_id = inv_row.get("enrollment_id")
     if not enrollment_id:
-        return
-    paid_at_val = payment_row.get("paid_at")
-    paid_at_iso = paid_at_val.isoformat() if hasattr(paid_at_val, "isoformat") else str(paid_at_val)
+        return {
+            "attempted": False,
+            "synced": False,
+            "enrollment_id": None,
+            "reason": "Hóa đơn không gắn với đơn tuyển sinh (enrollment_id is null)",
+        }
+    paid_at_iso = _format_admission_local_datetime(payment_row.get("paid_at"))
     payload = {
         "event_id": f"evt_pay_{payment_row['id']}",
         "enrollment_id": enrollment_id,
@@ -56,12 +76,45 @@ def _notify_admission_payment_success(inv_row: dict, payment_row: dict):
                 enrollment_id,
                 res.text[:300],
             )
+            return {
+                "attempted": True,
+                "synced": False,
+                "http_status": res.status_code,
+                "enrollment_id": enrollment_id,
+                "enrollment_status": None,
+                "student_sync_status": None,
+                "error": res.text[:300],
+            }
+        body = {}
+        try:
+            body = res.json()
+        except Exception:
+            body = {}
+        adm_data = body.get("data", {}) if isinstance(body, dict) else {}
+        return {
+            "attempted": True,
+            "synced": True,
+            "http_status": res.status_code,
+            "enrollment_id": enrollment_id,
+            "enrollment_status": adm_data.get("status"),
+            "student_sync_status": adm_data.get("student_sync_status"),
+            "error": None,
+        }
     except Exception as exc:
         logger.warning(
             "Không thể gửi payment-success webhook sang Admission cho enrollment_id=%s: %s",
             enrollment_id,
             exc,
         )
+        return {
+            "attempted": True,
+            "synced": False,
+            "http_status": None,
+            "enrollment_id": enrollment_id,
+            "enrollment_status": None,
+            "student_sync_status": None,
+            "error": str(exc),
+        }
 
 
 def _record_payment_transaction(
@@ -75,9 +128,10 @@ def _record_payment_transaction(
     received_by_staff_id: Optional[int] = None,
     webhook_payload: Optional[dict] = None,
     commit: bool = True,
+    reject_duplicate: bool = False,
 ) -> Tuple[Dict, Dict, bool]:
     """
-    Ghi nhận giao dịch thu tiền trong DB transaction kèm khóa bi quan và idempotency (INV-FIN-02, INV-FIN-03).
+    Ghi nhận giao dịch thu tiền trong DB transaction kèm khóa bi quan và chống ghi trùng (INV-FIN-02, INV-FIN-03, PSE-FR-17).
 
     :param db: Phiên làm việc SQLAlchemy
     :param invoice_id: ID hóa đơn cần thanh toán
@@ -89,11 +143,12 @@ def _record_payment_transaction(
     :param received_by_staff_id: ID nhân viên thu tiền
     :param webhook_payload: Dữ liệu gốc webhook ngân hàng
     :param commit: Có commit ngay và bắn webhook Admission hay để caller tự commit
+    :param reject_duplicate: Nếu True (CASH / manual payment), trùng mã biên lai trả 409 FIN_DUPLICATE_TRANSACTION
     :return: Tuple (payment_dict, invoice_dict, is_duplicate)
     """
     clean_tx_ref = bank_transaction_id.strip() if bank_transaction_id and bank_transaction_id.strip() else None
 
-    # Bước 1: Kiểm tra idempotency theo bank_transaction_id / transaction_ref (INV-FIN-02)
+    # Bước 1: Kiểm tra chống ghi trùng theo bank_transaction_id / transaction_ref (INV-FIN-02, PSE-FR-17)
     if clean_tx_ref:
         existing_pay = db.execute(
             text("""
@@ -104,6 +159,12 @@ def _record_payment_transaction(
             {"tx": clean_tx_ref},
         ).mappings().first()
         if existing_pay:
+            if reject_duplicate:
+                raise FinanceException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    code="FIN_DUPLICATE_TRANSACTION",
+                    message=f"Mã biên lai / mã giao dịch '{clean_tx_ref}' đã tồn tại trong hệ thống (INV-FIN-02 / PSE-FR-17)",
+                )
             inv_existing = db.execute(
                 text("SELECT * FROM finance.invoices WHERE id = :id"),
                 {"id": existing_pay["invoice_id"]},
@@ -243,12 +304,22 @@ def _record_payment_transaction(
         {"paid_amount": new_paid, "status": new_status, "id": invoice_id},
     ).mappings().first()
 
+    pay_dict = dict(pay_row)
+    inv_dict = dict(updated_inv)
+
     if commit:
         db.commit()
-        if updated_inv["status"] == "PAID":
-            _notify_admission_payment_success(dict(updated_inv), dict(pay_row))
+        if inv_dict["status"] == "PAID":
+            pay_dict["admission_callback"] = _notify_admission_payment_success(inv_dict, pay_dict)
+        else:
+            pay_dict["admission_callback"] = {
+                "attempted": False,
+                "synced": False,
+                "enrollment_id": inv_dict.get("enrollment_id"),
+                "reason": "Hóa đơn mới thanh toán một phần (PARTIAL), chưa đủ điều kiện duyệt đơn",
+            }
 
-    return dict(pay_row), dict(updated_inv), False
+    return pay_dict, inv_dict, False
 
 
 @router.get("/payments")
@@ -295,7 +366,7 @@ def make_payment(
     db: Session = Depends(get_db),
     user: dict = Depends(require_roles(["ADMIN", "STAFF", "INTERNAL"])),
 ):
-    """Ghi nhận giao dịch thanh toán cho hóa đơn (ADMIN, STAFF, INTERNAL)."""
+    """Ghi nhận giao dịch thanh toán cho hóa đơn (ADMIN, STAFF, INTERNAL) - chặn trùng transaction_ref (HTTP 409)."""
     tx_ref = payment.bank_transaction_id or payment.transaction_ref
     pay_row, inv_row, is_dup = _record_payment_transaction(
         db=db,
@@ -305,10 +376,11 @@ def make_payment(
         installment_id=payment.installment_id,
         bank_transaction_id=tx_ref,
         received_by_staff_id=user.get("user_id") if user.get("role") in ("ADMIN", "STAFF") else None,
+        reject_duplicate=True,
     )
     return {
         "success": True,
-        "message": "Giao dịch đã được ghi nhận trước đó (Idempotent)" if is_dup else "Ghi nhận thanh toán thành công",
+        "message": "Ghi nhận thanh toán thành công",
         "data": {
             **pay_row,
             "invoice_status": inv_row["status"],
@@ -324,7 +396,7 @@ def record_cash_payment(
     db: Session = Depends(get_db),
     user: dict = Depends(require_roles(["ADMIN", "STAFF", "INTERNAL"])),
 ):
-    """Ghi nhận phiếu thu tiền mặt tại quầy (CASH), hỗ trợ tìm theo invoice_id / invoice_code / enrollment_id."""
+    """Ghi nhận phiếu thu tiền mặt tại quầy (CASH - PSE-FR-17), chặn trùng mã biên lai (HTTP 409) và callback duyệt đơn sang Admission."""
     target_invoice_id = payload.invoice_id
     if not target_invoice_id and payload.invoice_code:
         inv_lookup = db.execute(
@@ -349,7 +421,7 @@ def record_cash_payment(
         )
 
     staff_id = payload.received_by_staff_id or user.get("user_id") or 2
-    tx_ref = payload.receipt_number or payload.transaction_ref
+    tx_ref = payload.receipt_number or payload.transaction_ref or payload.transfer_reference
     pay_row, inv_row, is_dup = _record_payment_transaction(
         db=db,
         invoice_id=target_invoice_id,
@@ -358,10 +430,11 @@ def record_cash_payment(
         installment_id=payload.installment_id,
         bank_transaction_id=tx_ref,
         received_by_staff_id=staff_id,
+        reject_duplicate=True,
     )
     return {
         "success": True,
-        "message": "Chứng từ thu tiền mặt đã được đối soát trước đó (Idempotent)" if is_dup else "Ghi nhận phiếu thu tiền mặt tại quầy thành công",
+        "message": "Ghi nhận phiếu thu tiền mặt tại quầy thành công",
         "data": {
             **pay_row,
             "invoice_id": inv_row["id"],

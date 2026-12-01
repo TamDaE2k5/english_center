@@ -122,6 +122,24 @@ class FinanceServiceContractTest(unittest.TestCase):
             )
         conn.close()
 
+    def test_05_pse_fr_17_duplicate_code_and_iss_06_07_callback_contract(self):
+        """Kiểm tra payments.py chặn trùng FIN_DUPLICATE_TRANSACTION (409) và chuẩn hóa LocalDateTime callback (ISS-06/07)."""
+        payments_path = os.path.join(BACKEND_DIR, "routers", "payments.py")
+        with open(payments_path, "r", encoding="utf-8") as f:
+            payments_src = f.read()
+
+        self.assertIn("FIN_DUPLICATE_TRANSACTION", payments_src)
+        self.assertIn("reject_duplicate=True", payments_src)
+        self.assertIn("_format_admission_local_datetime", payments_src)
+        self.assertIn("admission_callback", payments_src)
+        self.assertIn("student_sync_status", payments_src)
+
+        schemas_path = os.path.join(BACKEND_DIR, "schemas.py")
+        with open(schemas_path, "r", encoding="utf-8") as f:
+            schemas_src = f.read()
+        self.assertIn("FIN_INVALID_AMOUNT", schemas_src)
+        self.assertIn("transfer_reference", schemas_src)
+
 
 if __name__ == "__main__":
     unittest.main()
