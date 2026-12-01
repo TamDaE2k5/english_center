@@ -33,6 +33,9 @@ function isStudentRole() {
 }
 
 async function callReportApi(path, options = {}) {
+    if (window.api && typeof window.api.request === 'function') {
+        return window.api.request(path, options);
+    }
     const token = getAuthToken();
     const headers = Object.assign(
         { 'Content-Type': 'application/json' },

@@ -52,9 +52,9 @@ class GradeCreate(BaseModel):
     class_id: int = Field(..., gt=0)
     student_id: int = Field(..., gt=0)
     assessment_name: str = Field(..., min_length=1, max_length=255)
-    score: Decimal = Field(...)
-    max_score: Decimal = Field(default=Decimal("100.0"))
-    weight: Optional[Decimal] = Field(default=Decimal("1.0"))
+    score: Decimal = Field(..., allow_inf_nan=False)
+    max_score: Decimal = Field(default=Decimal("100.0"), allow_inf_nan=False)
+    weight: Optional[Decimal] = Field(default=Decimal("1.0"), allow_inf_nan=False)
     feedback: Optional[str] = None
 
     @field_validator("assessment_name")
@@ -67,36 +67,50 @@ class GradeCreate(BaseModel):
 
     @model_validator(mode="after")
     def validate_invariants(self):
-        if self.max_score <= 0 or self.score < 0 or self.score > self.max_score:
+        # Bước 1: Kiểm tra thang điểm tối đa (NUMERIC(5,2) tối đa 999.99, tối thiểu 0.01)
+        if self.max_score < Decimal("0.01") or self.max_score > Decimal("999.99"):
+            raise ValueError(
+                "LRN_INVALID_SCORE: Thang điểm max_score phải nằm trong khoảng [0.01, 999.99] (INV-LRN-01)"
+            )
+        # Bước 2: Kiểm tra điểm số thỏa mãn 0 <= score <= max_score (INV-LRN-01)
+        if self.score < Decimal("0") or self.score > self.max_score:
             raise ValueError(
                 "LRN_INVALID_SCORE: Điểm số phải thỏa mãn 0 <= score <= max_score và max_score > 0 (INV-LRN-01)"
             )
-        if self.weight is not None and (self.weight <= 0 or self.weight > 1):
+        # Bước 3: Kiểm tra trọng số trong (0, 1] phù hợp cột NUMERIC(3,2) (>= 0.01)
+        if self.weight is not None and (self.weight < Decimal("0.01") or self.weight > Decimal("1")):
             raise ValueError(
-                "LRN_INVALID_WEIGHT: Trọng số weight phải nằm trong khoảng (0, 1]"
+                "LRN_INVALID_WEIGHT: Trọng số weight phải nằm trong khoảng [0.01, 1.00]"
             )
         return self
 
 
 class GradeUpdate(BaseModel):
-    score: Decimal = Field(...)
-    max_score: Optional[Decimal] = None
-    weight: Optional[Decimal] = None
+    score: Decimal = Field(..., allow_inf_nan=False)
+    max_score: Optional[Decimal] = Field(default=None, allow_inf_nan=False)
+    weight: Optional[Decimal] = Field(default=None, allow_inf_nan=False)
     feedback: Optional[str] = None
 
     @model_validator(mode="after")
     def validate_update_fields(self):
-        if self.max_score is not None and self.max_score <= 0:
-            raise ValueError("LRN_INVALID_SCORE: max_score phải lớn hơn 0 (INV-LRN-01)")
-        if self.score < 0:
-            raise ValueError("LRN_INVALID_SCORE: Điểm số không được âm (INV-LRN-01)")
+        # Bước 1: Kiểm tra max_score hợp lệ nếu có truyền lên
+        if self.max_score is not None and (
+            self.max_score < Decimal("0.01") or self.max_score > Decimal("999.99")
+        ):
+            raise ValueError(
+                "LRN_INVALID_SCORE: Thang điểm max_score phải nằm trong khoảng [0.01, 999.99] (INV-LRN-01)"
+            )
+        # Bước 2: Chặn điểm âm hoặc vượt quá giới hạn DB
+        if self.score < Decimal("0") or self.score > Decimal("999.99"):
+            raise ValueError("LRN_INVALID_SCORE: Điểm số không hợp lệ (INV-LRN-01)")
         if self.max_score is not None and self.score > self.max_score:
             raise ValueError(
                 "LRN_INVALID_SCORE: Điểm số không được vượt quá max_score (INV-LRN-01)"
             )
-        if self.weight is not None and (self.weight <= 0 or self.weight > 1):
+        # Bước 3: Kiểm tra trọng số trong [0.01, 1.00]
+        if self.weight is not None and (self.weight < Decimal("0.01") or self.weight > Decimal("1")):
             raise ValueError(
-                "LRN_INVALID_WEIGHT: Trọng số weight phải nằm trong khoảng (0, 1]"
+                "LRN_INVALID_WEIGHT: Trọng số weight phải nằm trong khoảng [0.01, 1.00]"
             )
         return self
 

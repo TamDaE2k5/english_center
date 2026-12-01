@@ -2,6 +2,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from ..clients.admission import get_student_enrolled_class_ids, verify_class_and_teacher
+from ..config import settings
 from ..database import get_db
 from ..deps import AppError, CurrentUser, get_current_user, require_role
 from ..models import Material
@@ -31,7 +32,14 @@ def list_materials(
     # Bước 1: Cô lập học liệu theo lớp đã đăng ký nếu vai trò là STUDENT
     if current_user.role == "STUDENT":
         enrolled_classes = get_student_enrolled_class_ids(current_user)
-        if enrolled_classes is not None:
+        if enrolled_classes is None:
+            if settings.STRICT_INTERNAL_VERIFY:
+                raise AppError(
+                    status.HTTP_503_SERVICE_UNAVAILABLE,
+                    "LRN_ADMISSION_UNAVAILABLE",
+                    "Không thể xác minh lớp học của học viên từ Admission Service",
+                )
+        else:
             if class_id is not None and class_id not in enrolled_classes:
                 raise AppError(
                     status.HTTP_403_FORBIDDEN,

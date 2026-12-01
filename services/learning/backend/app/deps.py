@@ -67,6 +67,14 @@ def get_current_user(
             "Token xác thực không hợp lệ",
         )
 
+    # Chặn dùng Refresh Token thay cho Access Token
+    if str(payload.get("token_type", "")).upper() == "REFRESH":
+        raise AppError(
+            status.HTTP_401_UNAUTHORIZED,
+            "AUTH_INVALID_TOKEN",
+            "Không được sử dụng Refresh Token để gọi API",
+        )
+
     # Ưu tiên lấy user_id từ sub hoặc user_id trong payload JWT của Admission Service
     raw_uid = payload.get("sub") if payload.get("sub") is not None else payload.get("user_id")
     try:

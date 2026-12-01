@@ -36,6 +36,9 @@ function isStudentRole() {
 }
 
 async function callGradeApi(path, options = {}) {
+    if (window.api && typeof window.api.request === 'function') {
+        return window.api.request(path, options);
+    }
     const token = getAuthToken();
     const headers = Object.assign(
         { 'Content-Type': 'application/json' },
@@ -182,18 +185,26 @@ function closeGradeModal() {
 
 async function submitSaveGrade() {
     const editId = document.getElementById('editGradeId').value;
-    const score = Number(document.getElementById('inpScore').value);
-    const maxScore = Number(document.getElementById('inpMaxScore').value);
-    const weightRaw = document.getElementById('inpWeight').value;
-    const weight = weightRaw !== '' ? Number(weightRaw) : null;
+    const scoreRaw = document.getElementById('inpScore').value.trim();
+    const maxScoreRaw = document.getElementById('inpMaxScore').value.trim();
+    const weightRaw = document.getElementById('inpWeight').value.trim();
     const feedback = document.getElementById('inpFeedback').value.trim() || null;
 
-    if (Number.isNaN(score) || Number.isNaN(maxScore) || maxScore <= 0 || score < 0 || score > maxScore) {
+    if (scoreRaw === '' || maxScoreRaw === '') {
+        notifyUser('error', '[LRN_INVALID_SCORE] Vui lòng nhập đầy đủ điểm số và thang điểm tối đa (INV-LRN-01)');
+        return;
+    }
+
+    const score = Number(scoreRaw);
+    const maxScore = Number(maxScoreRaw);
+    const weight = weightRaw !== '' ? Number(weightRaw) : null;
+
+    if (Number.isNaN(score) || Number.isNaN(maxScore) || maxScore < 0.01 || maxScore > 999.99 || score < 0 || score > maxScore) {
         notifyUser('error', '[LRN_INVALID_SCORE] Điểm số phải thỏa mãn 0 <= score <= max_score và max_score > 0 (INV-LRN-01)');
         return;
     }
-    if (weight !== null && (Number.isNaN(weight) || weight <= 0 || weight > 1)) {
-        notifyUser('error', '[LRN_INVALID_WEIGHT] Trọng số weight phải nằm trong khoảng (0, 1]');
+    if (weight !== null && (Number.isNaN(weight) || weight < 0.01 || weight > 1)) {
+        notifyUser('error', '[LRN_INVALID_WEIGHT] Trọng số weight phải nằm trong khoảng [0.01, 1.00]');
         return;
     }
 

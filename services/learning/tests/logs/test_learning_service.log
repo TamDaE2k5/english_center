@@ -1,0 +1,29 @@
+test_health_and_auth_guards (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_health_and_auth_guards)
+Kiểm tra healthcheck, chặn thiếu token (401), token hết hạn (401) và refresh token (401). ... ok
+test_tc11_and_tc14_materials_and_reports (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc11_and_tc14_materials_and_reports)
+PSE-FR-11 & PSE-FR-14: Cô lập học liệu STUDENT và tính toán Pass/Fail chuẩn hóa thang 100%. ... ok
+test_tc12_create_grade_rejects_invalid_scores_and_weights (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc12_create_grade_rejects_invalid_scores_and_weights)
+VAL-LRN--1..101 & VAL-WEIGHT-0..1.1: Chặn điểm < 0, > 100 và weight ngoài (0, 1] qua HTTP 400. ... ok
+test_tc12_create_grade_valid_boundaries_and_staff_role (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc12_create_grade_valid_boundaries_and_staff_role)
+PSE-FR-12: Chấp nhận biên hợp lệ score=0, score=100, weight=0.01, weight=1.0 và quyền STAFF. ... ok
+test_tc12_rejects_non_studying_student (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc12_rejects_non_studying_student)
+Chặn nhập điểm cho học viên không ở trạng thái STUDYING (DROPPED -> 404 LRN_STUDENT_NOT_FOUND). ... ok
+test_tc12_teacher_permission_and_completed_class_guard (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc12_teacher_permission_and_completed_class_guard)
+INV-LRN-03 / INV-SEC-02: Chặn giáo viên chấm lớp khác, chặn học viên nhập điểm, chặn lớp COMPLETED. ... ok
+test_tc12a_happy_path_create_and_tc12b_duplicate_and_update (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc12a_happy_path_create_and_tc12b_duplicate_and_update)
+TC-12A & TC-12B: Teacher đúng lớp nhập điểm hợp lệ (201), chặn trùng đầu điểm (409), cập nhật (200/403/400). ... ok
+test_tc13_student_isolation_and_teacher_class_scope (services.learning.tests.test_learning_service.LearningApiIntegrationTests.test_tc13_student_isolation_and_teacher_class_scope)
+INV-LRN-02 & R-ID-1: Student 1 (user_id=5 -> student_id=1) chỉ xem điểm của mình, chặn xem student_id=2. ... ok
+test_val_grade_update_boundaries (services.learning.tests.test_learning_service.LearningSchemaValidationTests.test_val_grade_update_boundaries)
+Kiểm tra GradeUpdate schema chặn điểm âm, quá 999.99 và weight ngoài [0.01, 1.00]. ... ok
+test_val_lrn_score_boundaries (services.learning.tests.test_learning_service.LearningSchemaValidationTests.test_val_lrn_score_boundaries)
+VAL-LRN--1..101: Chặn điểm < 0 hoặc > max_score (mặc định 100), cho phép biên [0, 100]. ... ok
+test_val_material_empty_file_url (services.learning.tests.test_learning_service.LearningSchemaValidationTests.test_val_material_empty_file_url)
+INV-LRN-04: Không cho phép file_url rỗng hoặc chỉ có khoảng trắng. ... ok
+test_val_weight_boundaries (services.learning.tests.test_learning_service.LearningSchemaValidationTests.test_val_weight_boundaries)
+VAL-WEIGHT-0..1.1: Chặn trọng số <= 0 hoặc > 1, cho phép [0.01, 1.00]. ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.165s
+
+OK
