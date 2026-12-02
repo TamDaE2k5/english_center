@@ -1,0 +1,22 @@
+=== LIVE E2E API GATEWAY SMOKE TEST (P1 - Admission) ===
+Timestamp: 2026-12-02T12:46:57.739415
+Gateway: http://127.0.0.1:8080
+[PASS] TC-API-01: Admin Login (/auth/login) :: HTTP 200, role=ADMIN
+[PASS] TC-API-02: Staff Login (/auth/login) :: HTTP 200, role=STAFF
+[PASS] TC-API-03: Student Login (/auth/login) :: HTTP 200, role=STUDENT
+[PASS] TC-API-04: Invalid Credentials Rejected (401) :: HTTP 401, code=AUTH_INVALID_CREDENTIALS
+[PASS] TC-API-05: GET /api/admission/auth/me :: HTTP 200
+[PASS] TC-API-06: POST /api/admission/auth/refresh (Rotation) :: HTTP 200
+[PASS] TC-API-07: Replay Revoked Refresh Token Rejected :: HTTP 401
+[PASS] TC-API-08: GET /api/admission/courses :: HTTP 200, count=4
+[PASS] TC-API-09: INV-ADM-02 Duplicate Course Code Rejected :: HTTP 409, error=ADM_COURSE_CODE_EXISTS
+[PASS] TC-API-10: GET /api/admission/rooms (STAFF) :: HTTP 200, rooms=4
+[PASS] TC-API-11: Student Forbidden on /rooms (403) :: HTTP 403
+[PASS] TC-API-12: GET /api/admission/classes :: HTTP 200, classes=3
+[PASS] TC-API-13: GET /api/admission/classes/{id}/capacity :: HTTP 200, data={'class_id': 3, 'class_name': 'TOEIC 600+ Tối', 'max_students': 25, 'approved_count': 0, 'active_held_count': 0, 'available_slots': 25, 'is_full': False}
+[PASS] TC-API-14: GET /api/admission/enrollments (STAFF) :: HTTP 200
+[PASS] TC-API-15: GET /api/admission/exports/classes/{id}/roster :: HTTP 200, bytes=163
+[PASS] TC-API-16: BI Funnel & Courses-Revenue (STAFF) + Security (ADMIN only) :: funnel=200, courses=200, sec_admin=200, sec_staff=403
+[PASS] TC-API-17: GET /api/admission/tests/sets :: HTTP 200, sets=1
+
+SUMMARY: 17/17 API E2E checks PASSED

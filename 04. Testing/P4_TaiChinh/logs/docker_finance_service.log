@@ -1,0 +1,41 @@
+﻿ec-finance  | INFO:     Will watch for changes in these directories: ['/app']
+ec-finance  | INFO:     Uvicorn running on http://0.0.0.0:8084 (Press CTRL+C to quit)
+ec-finance  | INFO:     Started reloader process [1] using WatchFiles
+ec-finance  | INFO:     Started server process [8]
+ec-finance  | INFO:     Waiting for application startup.
+ec-finance  | INFO:     Application startup complete.
+ec-finance  | INFO:     172.20.0.1:38524 - "GET /docs HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:46990 - "GET /api/finance/invoices?invoice_code=INV-2026-003 HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:46998 - "POST /api/finance/payments/cash HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:47004 - "POST /api/finance/payments/cash HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:47016 - "POST /api/finance/invoices HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:47024 - "POST /api/finance/payments/cash HTTP/1.1" 409 Conflict
+ec-finance  | INFO:     172.20.0.7:47028 - "GET /api/finance/invoices/4 HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:47030 - "POST /api/finance/payments/cash HTTP/1.1" 422 Unprocessable Entity
+ec-finance  | INFO:     172.20.0.7:47032 - "POST /api/finance/payments/cash HTTP/1.1" 409 Conflict
+ec-finance  | INFO:     172.20.0.7:47040 - "POST /api/finance/payments/cash HTTP/1.1" 403 Forbidden
+ec-finance  | INFO:     172.20.0.7:47052 - "POST /api/finance/payments/cash HTTP/1.1" 401 Unauthorized
+ec-finance  | INFO:     172.20.0.3:48174 - "POST /api/finance/invoices/auto-generate HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:47062 - "GET /api/finance/invoices?invoice_code=INV-2026-0101 HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:47068 - "POST /api/finance/payments/cash HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.3:48174 - "POST /api/finance/invoices/auto-generate HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:43512 - "POST /api/finance/payments/cash HTTP/1.1" 409 Conflict
+ec-finance  | INFO:     172.20.0.7:43520 - "GET /api/finance/tuition-fees HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43522 - "POST /api/finance/vouchers/validate HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43536 - "POST /api/finance/vouchers/validate HTTP/1.1" 404 Not Found
+ec-finance  | INFO:     172.20.0.7:43544 - "POST /api/finance/invoices/auto-generate HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:43560 - "POST /api/finance/invoices/auto-generate HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:43572 - "GET /api/finance/invoices/4/vietqr HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43576 - "POST /api/finance/webhooks/vietqr HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43588 - "POST /api/finance/webhooks/vietqr HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43592 - "GET /api/finance/wallets/4 HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43594 - "POST /api/finance/refunds HTTP/1.1" 422 Unprocessable Entity
+ec-finance  | INFO:     172.20.0.7:43604 - "POST /api/finance/refunds HTTP/1.1" 201 Created
+ec-finance  | INFO:     172.20.0.7:43614 - "PUT /api/finance/refunds/1/verify HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43624 - "PUT /api/finance/refunds/1/approve HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43636 - "PUT /api/finance/refunds/1/complete HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43642 - "GET /api/finance/invoices/4 HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43648 - "GET /api/finance/bi/cash-revenue HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43662 - "GET /api/finance/bi/admission-metrics HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43664 - "GET /api/finance/invoices HTTP/1.1" 200 OK
+ec-finance  | INFO:     172.20.0.7:43676 - "GET /api/finance/wallets/6 HTTP/1.1" 403 Forbidden
