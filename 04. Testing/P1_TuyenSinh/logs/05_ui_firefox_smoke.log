@@ -1,0 +1,21 @@
+=== LIVE UI BROWSER VERIFICATION (Firefox 161.0 + Geckodriver 0.37.1) ===
+Timestamp: 2026-12-02T12:47:39.553288
+[PASS] /shared/login.html -> title='Đăng nhập - Trung tâm Anh ngữ'
+SCREENSHOT: 04. Testing/P1_TuyenSinh/01_login_page.png (104 KB)
+[PASS] Admin 1-Click Login -> url='http://127.0.0.1:8080/', title='Tổng quan hệ thống - Trung tâm Anh ngữ'
+SCREENSHOT: 04. Testing/P1_TuyenSinh/02_portal_dashboard.png (186 KB)
+[PASS] /admission/courses.html -> title='Quản lý Khóa học - Admission Module', body_chars=1258, table_rows=4
+SCREENSHOT: 04. Testing/P1_TuyenSinh/03_admission_courses.png (149 KB)
+[PASS] /admission/classes.html -> title='Quản lý Lớp học - Admission Module', body_chars=1434, table_rows=3
+SCREENSHOT: 04. Testing/P1_TuyenSinh/04_admission_classes.png (170 KB)
+[PASS] /admission/rooms.html -> title='Quản lý Phòng Học & Lịch Phân Ca - Admission Module', body_chars=1959, table_rows=10
+SCREENSHOT: 04. Testing/P1_TuyenSinh/05_admission_rooms.png (185 KB)
+[PASS] /admission/enrollments.html -> title='Bàn Tuyển Sinh & Giữ Chỗ 48h - Admission Module', body_chars=1433, table_rows=3
+SCREENSHOT: 04. Testing/P1_TuyenSinh/06_admission_enrollments.png (164 KB)
+[PASS] /admission/test.html -> title='Khảo Thí Đầu Vào Trực Tuyến - English Center', body_chars=1022, table_rows=0
+SCREENSHOT: 04. Testing/P1_TuyenSinh/07_admission_placement_test.png (138 KB)
+[PASS] /admission/bi-dashboard.html -> title='Admission BI', body_chars=2878, table_rows=14
+SCREENSHOT: 04. Testing/P1_TuyenSinh/08_admission_bi_dashboard.png (217 KB)
+[PASS] /admission/account.html -> title='Tài khoản Admission', body_chars=212, table_rows=0
+SCREENSHOT: 04. Testing/P1_TuyenSinh/09_admission_account.png (35 KB)
+SUMMARY: 9/9 UI pages rendered and verified on live Docker stack

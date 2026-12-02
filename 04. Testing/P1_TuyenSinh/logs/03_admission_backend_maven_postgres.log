@@ -1,0 +1,1081 @@
+=== RUN: Admission Backend Full Test Suite (Unit + Security + PostgreSQL 16 Integration) ===
+2026-12-02T12:45:58+07:00
+ADMISSION_PG_TEST=true
+ADMISSION_QA_JDBC_URL=jdbc:postgresql://127.0.0.1:5432/admission_qa_v1?currentSchema=admission
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.englishcenter:admission-service >-----------------
+[INFO] Building admission-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ admission-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ admission-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ admission-service ---
+[INFO] skip non existing resourceDirectory /tmp/admission-backend-test/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ admission-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ admission-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.englishcenter.admission.service.UserServiceTest
+WARNING: A Java agent has been loaded dynamically (/home/tamdae/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+12:46:00.574 [main] INFO com.englishcenter.admission.service.impl.UserServiceImpl -- Đã tự động khởi tạo tài khoản học viên mới: ID=99, email=new.student@englishcenter.edu.vn, role=STUDENT
+12:46:00.599 [main] INFO com.englishcenter.admission.service.impl.UserServiceImpl -- Đã thu hồi toàn bộ Refresh Token của người dùng ID=20
+12:46:00.601 [main] INFO com.englishcenter.admission.service.impl.UserServiceImpl -- Thao tác ACCOUNT_LOCKED tài khoản ID=20, lý do: Vi phạm quy định
+12:46:00.607 [main] INFO com.englishcenter.admission.service.impl.UserServiceImpl -- Học viên với email existing.student@englishcenter.edu.vn đã tồn tại (ID=42), tiến hành tái sử dụng tài khoản
+12:46:00.611 [main] INFO com.englishcenter.admission.service.impl.UserServiceImpl -- Quản trị viên đã tạo mới tài khoản nhân sự: ID=10, email=teacher.lan@englishcenter.edu.vn, role=TEACHER
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.775 s -- in com.englishcenter.admission.service.UserServiceTest
+[INFO] Running com.englishcenter.admission.service.TestManagementServiceTest
+12:46:00.685 [main] INFO com.englishcenter.admission.service.impl.TestManagementServiceImpl -- Thêm câu hỏi mới thành công: ID=101, test_set_id=1, skill=LISTENING, weight=2.0
+12:46:00.689 [main] INFO com.englishcenter.admission.service.impl.TestManagementServiceImpl -- Đã xóa câu hỏi ID=50 khỏi bộ đề ID=2
+12:46:00.692 [main] INFO com.englishcenter.admission.service.impl.TestManagementServiceImpl -- Tạo mới bộ đề thi thành công: ID=1, code=TEST-2026-A1, duration=45 phút
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.englishcenter.admission.service.TestManagementServiceTest
+[INFO] Running com.englishcenter.admission.service.StudentSyncGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in com.englishcenter.admission.service.StudentSyncGuardTest
+[INFO] Running com.englishcenter.admission.service.RoomServiceTest
+12:46:00.869 [main] INFO com.englishcenter.admission.service.impl.RoomServiceImpl -- Đã cập nhật trạng thái phòng học ID=3, is_active=false
+12:46:00.875 [main] INFO com.englishcenter.admission.service.impl.RoomServiceImpl -- Đã tạo mới phòng học thành công: ID=1, code=ROOM-P101, capacity=30
+12:46:00.882 [main] INFO com.englishcenter.admission.service.impl.RoomServiceImpl -- Cập nhật thông tin phòng học thành công: ID=2, code=ROOM-P102
+12:46:00.884 [main] WARN com.englishcenter.admission.service.impl.RoomServiceImpl -- Thêm phòng học thất bại: mã phòng ROOM-P101 đã tồn tại
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.englishcenter.admission.service.RoomServiceTest
+[INFO] Running com.englishcenter.admission.service.RecommendationServiceTest
+12:46:00.996 [main] INFO com.englishcenter.admission.service.impl.RecommendationServiceImpl -- Tạo mới quy tắc đề xuất thành công: ID=10, test_set_id=1, [60.0 - 79.9] -> course=IELTS-5.5
+12:46:00.998 [main] WARN com.englishcenter.admission.service.impl.RecommendationServiceImpl -- Dải điểm [65.0 - 85.0] bị chồng lấn với rule ID=5 [60.0 - 79.9]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in com.englishcenter.admission.service.RecommendationServiceTest
+[INFO] Running com.englishcenter.admission.service.PublicPlacementServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.247 s -- in com.englishcenter.admission.service.PublicPlacementServiceTest
+[INFO] Running com.englishcenter.admission.service.PlacementTestServiceTest
+12:46:01.309 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Thí sinh ID=42 đã bắt đầu lượt thi attempt_id=1001, bộ đề ID=1, hết hạn lúc 2026-12-02T13:31:01.309285
+12:46:01.314 [main] WARN com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Lượt thi ID=501 đã nộp bài trước đó, từ chối nộp lại (INV-TST-02)
+12:46:01.404 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Chấm điểm bài thi thí sinh ID=42: Tổng=70.0, Nghe=30.0, Đọc=40.0, Ngữ pháp=0
+12:46:01.408 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Đã ghi nhận nộp bài thi thành công: submission_id=999, attempt_id=500, total_score=70.0
+12:46:01.413 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Chấm điểm bài thi thí sinh ID=42: Tổng=70.0, Nghe=30.0, Đọc=40.0, Ngữ pháp=0
+12:46:01.414 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Đã ghi nhận nộp bài thi thành công: submission_id=999, attempt_id=500, total_score=70.0
+12:46:01.417 [main] WARN com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Lượt thi ID=502 đã hết thời gian (expires_at=2026-12-02T12:41:01.417260144)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.162 s -- in com.englishcenter.admission.service.PlacementTestServiceTest
+[INFO] Running com.englishcenter.admission.service.ExportServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.englishcenter.admission.service.ExportServiceTest
+[INFO] Running com.englishcenter.admission.service.EnrollmentV1Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.150 s -- in com.englishcenter.admission.service.EnrollmentV1Test
+[INFO] Running com.englishcenter.admission.service.EnrollmentServiceTest
+12:46:01.608 [main] INFO com.englishcenter.admission.service.impl.EnrollmentServiceImpl -- Duyệt đơn đăng ký thành công: enrollment_id=50, class_id=10, approved_count=6/20
+12:46:01.614 [main] INFO com.englishcenter.admission.service.impl.EnrollmentServiceImpl -- Gia hạn giữ chỗ thành công: enrollment_id=50, new_hold_expires_at=2026-12-05T12:46:01.613197404
+12:46:01.617 [main] INFO com.englishcenter.admission.service.impl.EnrollmentServiceImpl -- Duyệt đơn đăng ký thành công: enrollment_id=50, class_id=10, approved_count=16/20
+12:46:01.627 [main] INFO com.englishcenter.admission.service.impl.EnrollmentServiceImpl -- Tạo đơn tuyển sinh thành công: enrollment_id=50, student_email=student@test.com, class_code=CLS-TEST-01
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.englishcenter.admission.service.EnrollmentServiceTest
+[INFO] Running com.englishcenter.admission.service.CsvExportSecurityTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.englishcenter.admission.service.CsvExportSecurityTest
+[INFO] Running com.englishcenter.admission.service.CourseServiceTest
+12:46:01.635 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Khóa học tiên quyết ID=999 không tồn tại
+12:46:01.636 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Không thể xóa khóa học ID=8: đang là tiên quyết của khóa khác
+12:46:01.639 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Phát hiện vòng lặp phụ thuộc tiên quyết: courseId=1 liên kết chu trình tới courseId=1
+12:46:01.640 [main] INFO com.englishcenter.admission.service.impl.CourseServiceImpl -- Tạo mới khóa học thành công: ID=10, code=IELTS-6.5, tuition_amount=7500000
+12:46:01.642 [main] INFO com.englishcenter.admission.service.impl.CourseServiceImpl -- Đã xóa hoàn toàn khóa học ID=9, code=ENG-TOEIC
+12:46:01.643 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Không thể xóa khóa học ID=7: đang có lớp học tham chiếu
+12:46:01.644 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Khóa học ID=5 không thể tự tham chiếu làm khóa học tiên quyết
+12:46:01.645 [main] WARN com.englishcenter.admission.service.impl.CourseServiceImpl -- Tạo khóa học thất bại: mã code IELTS-6.5 đã tồn tại (INV-ADM-02)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.englishcenter.admission.service.CourseServiceTest
+[INFO] Running com.englishcenter.admission.service.ClassServiceTest
+12:46:01.669 [main] WARN com.englishcenter.admission.service.impl.ClassServiceImpl -- Chuyển trạng thái lớp ID=21 bất hợp lệ: từ COMPLETED sang OPEN
+12:46:01.671 [main] WARN com.englishcenter.admission.service.impl.ClassServiceImpl -- Mở lớp thất bại: sĩ số lớp (30) vượt quá sức chứa phòng null (20)
+12:46:01.674 [main] INFO com.englishcenter.admission.service.impl.ClassServiceImpl -- Đã chuyển trạng thái lớp ID=20 từ OPEN sang IN_PROGRESS
+12:46:01.674 [main] INFO com.englishcenter.admission.service.impl.ClassServiceImpl -- Đã chuyển trạng thái lớp ID=20 từ IN_PROGRESS sang COMPLETED
+12:46:01.678 [main] INFO com.englishcenter.admission.service.impl.ClassServiceImpl -- Mở lớp học mới thành công: ID=100, code=CLS-202611-001, max_students=20, status=OPEN
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.englishcenter.admission.service.ClassServiceTest
+[INFO] Running com.englishcenter.admission.service.ClassCancellationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.englishcenter.admission.service.ClassCancellationTest
+[INFO] Running com.englishcenter.admission.service.BiAnalyticsServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.englishcenter.admission.service.BiAnalyticsServiceTest
+[INFO] Running com.englishcenter.admission.service.AuthServiceTest
+12:46:01.768 [main] ERROR com.englishcenter.admission.service.impl.AuthServiceImpl -- CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=8 từ IP 1.2.3.4
+12:46:01.771 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Người dùng ID=1 (admin@englishcenter.edu.vn) đăng nhập thành công từ IP 192.168.1.100
+12:46:01.774 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Làm mới token thành công cho user ID=5 qua cơ chế Rotation
+12:46:01.775 [main] WARN com.englishcenter.admission.service.impl.AuthServiceImpl -- Đăng nhập bị chặn cho email locked@englishcenter.edu.vn: tài khoản đã bị vô hiệu hóa
+12:46:01.777 [main] WARN com.englishcenter.admission.service.impl.AuthServiceImpl -- Đăng nhập thất bại cho email admin@englishcenter.edu.vn: sai thông tin xác thực từ IP 10.0.0.1
+12:46:01.781 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Đã khởi tạo yêu cầu đặt lại mật khẩu 15 phút cho user ID=7
+12:46:01.783 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Đặt lại mật khẩu thành công cho người dùng ID=12
+12:46:01.784 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Đã khởi tạo yêu cầu đặt lại mật khẩu 15 phút cho user ID=7
+12:46:01.806 [main] INFO com.englishcenter.admission.service.impl.AuthServiceImpl -- Người dùng ID=9 đã đăng xuất và thu hồi refresh token
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.englishcenter.admission.service.AuthServiceTest
+[INFO] Running com.englishcenter.admission.service.AuditLogServiceTest
+12:46:01.808 [main] WARN com.englishcenter.admission.service.impl.AuditLogServiceImpl -- CẢNH BÁO BRUTE-FORCE: Địa chỉ IP 192.168.1.99 đã đăng nhập thất bại 5 lần trong 10 phút
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.englishcenter.admission.service.AuditLogServiceTest
+[INFO] Running com.englishcenter.admission.service.AdmissionRegressionTest
+12:46:01.825 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Chấm điểm bài thi thí sinh ID=3: Tổng=1, Nghe=0, Đọc=0, Ngữ pháp=1
+12:46:01.826 [main] INFO com.englishcenter.admission.service.impl.PlacementTestServiceImpl -- Đã ghi nhận nộp bài thi thành công: submission_id=null, attempt_id=1, total_score=1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.englishcenter.admission.service.AdmissionRegressionTest
+[INFO] Running com.englishcenter.admission.service.AdmissionPostgresTest
+12:46:01.883 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.englishcenter.admission.service.AdmissionPostgresTest]: AdmissionPostgresTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:46:01.949 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.englishcenter.admission.AdmissionApplication for test class com.englishcenter.admission.service.AdmissionPostgresTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-02T12:46:02.189+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : Starting AdmissionPostgresTest using Java 21.0.13.1 with PID 18663 (started by tamdae in /tmp/admission-backend-test)
+2026-12-02T12:46:02.190+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T12:46:02.595+07:00  INFO 18663 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-02T12:46:02.651+07:00  INFO 18663 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 14 JPA repository interfaces.
+2026-12-02T12:46:03.008+07:00  INFO 18663 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-02T12:46:03.017+07:00  INFO 18663 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T12:46:03.018+07:00  INFO 18663 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-12-02T12:46:03.043+07:00  INFO 18663 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T12:46:03.043+07:00  INFO 18663 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 843 ms
+2026-12-02T12:46:03.150+07:00  INFO 18663 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-02T12:46:03.193+07:00  INFO 18663 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-02T12:46:03.217+07:00  INFO 18663 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-02T12:46:03.294+07:00  INFO 18663 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-02T12:46:03.314+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T12:46:03.408+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@69173bb7
+2026-12-02T12:46:03.409+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T12:46:04.018+07:00  INFO 18663 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-02T12:46:04.020+07:00  INFO 18663 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-02T12:46:04.176+07:00  INFO 18663 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-02T12:46:05.445+07:00  WARN 18663 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-02T12:46:05.460+07:00  INFO 18663 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-02T12:46:05.767+07:00  INFO 18663 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41427 (http) with context path '/'
+2026-12-02T12:46:05.774+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : Started AdmissionPostgresTest in 3.741 seconds (process running for 6.316)
+2026-12-02T12:46:05.794+07:00  INFO 18663 --- [           main] c.e.a.config.AdmissionSchemaInitializer  : Đã đồng bộ 6 script migration cho schema admission
+2026-12-02T12:46:05.988+07:00  INFO 18663 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T12:46:05.989+07:00  INFO 18663 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T12:46:05.989+07:00  INFO 18663 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-02T12:46:06.168+07:00  INFO 18663 --- [pool-2-thread-1] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=6, class_id=5, approved_count=2/10
+2026-12-02T12:46:07.203+07:00  INFO 18663 --- [pool-3-thread-1] c.e.a.service.impl.RoomServiceImpl       : Đã cập nhật trạng thái phòng học ID=5, is_active=false
+2026-12-02T12:46:07.229+07:00  INFO 18663 --- [pool-3-thread-2] c.e.a.service.impl.RoomServiceImpl       : Cập nhật thông tin phòng học thành công: ID=5, code=qa-book-1c7013fc-3fec-48ae-944b-2a16d0b18175
+2026-12-02T12:46:07.250+07:00  INFO 18663 --- [pool-3-thread-2] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=7, code=BOOK-7D4BD347-3B16-450D-81C5-1B799E69BB24, max_students=25, status=OPEN
+2026-12-02T12:46:07.611+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=17 (qa-e042c694-4174-40b4-9b37-d6903f99afe5@example.test) đăng nhập thành công từ IP 198.18.132.125
+2026-12-02T12:46:07.626+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=17 đã bắt đầu lượt thi attempt_id=1, bộ đề ID=2, hết hạn lúc 2026-12-02T12:56:07.624997
+2026-12-02T12:46:07.673+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền thực hiện chức năng này
+2026-12-02T12:46:07.885+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=18 (qa-placement-other-784929fc-af23-4c8f-aab8-776726006c0e@example.test) đăng nhập thành công từ IP 198.18.132.125
+2026-12-02T12:46:07.895+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền thực hiện chức năng này
+2026-12-02T12:46:07.927+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền nộp lượt thi này
+2026-12-02T12:46:07.956+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=10, class_id=8, approved_count=2/10
+2026-12-02T12:46:08.093+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=23 (qa-cash-dde12805-2cf7-4a6a-8a38-84d05a9d6634@example.test) đăng nhập thành công từ IP 198.18.214.239
+2026-12-02T12:46:08.130+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=12, new_hold_expires_at=2026-12-05T12:46:07.978058
+2026-12-02T12:46:08.147+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_CONFLICT] - Hạn giữ chỗ đã thay đổi; tải lại đơn trước khi gửi yêu cầu mới
+2026-12-02T12:46:08.360+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=24 (qa-2425201d-5e8c-4d1d-b2fc-2fcae3f88d52@example.test) đăng nhập thành công từ IP 198.18.222.117
+2026-12-02T12:46:08.369+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=24 đã bắt đầu lượt thi attempt_id=2, bộ đề ID=3, hết hạn lúc 2026-12-02T12:56:08.368935
+2026-12-02T12:46:08.384+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.s.impl.PlacementTestServiceImpl    : Lượt thi ID=2 đã hết thời gian (expires_at=2026-12-02T12:45:08.374219)
+2026-12-02T12:46:08.386+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_ATTEMPT_EXPIRED] - Lượt thi đã hết thời gian làm bài quy định
+2026-12-02T12:46:08.402+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=14, class_id=10, approved_count=2/10
+2026-12-02T12:46:08.468+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.admission.security.JwtTokenProvider  : Cấu trúc JWT không đúng định dạng
+2026-12-02T12:46:08.471+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.admission.security.JwtTokenProvider  : Chữ ký JWT không hợp lệ
+2026-12-02T12:46:08.474+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.admission.security.JwtTokenProvider  : JWT đã hết hạn sử dụng
+2026-12-02T12:46:08.478+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.security.JwtAuthenticationFilter   : Tài khoản người dùng ID 31 đã bị vô hiệu hóa hoặc khóa
+2026-12-02T12:46:08.482+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.security.JwtAuthenticationFilter   : Không thể thiết lập xác thực người dùng: BusinessException
+2026-12-02T12:46:08.506+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.admission.security.JwtTokenProvider  : Cấu trúc JWT không đúng định dạng
+2026-12-02T12:46:08.508+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.admission.security.JwtTokenProvider  : Chữ ký JWT không hợp lệ
+2026-12-02T12:46:08.510+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.admission.security.JwtTokenProvider  : JWT đã hết hạn sử dụng
+2026-12-02T12:46:08.514+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.security.JwtAuthenticationFilter   : Tài khoản người dùng ID 31 đã bị vô hiệu hóa hoặc khóa
+2026-12-02T12:46:08.519+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.security.JwtAuthenticationFilter   : Không thể thiết lập xác thực người dùng: BusinessException
+2026-12-02T12:46:08.677+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=39 (qa-cash-94d0212a-4c36-41f9-af6a-771e6f7ddb6b@example.test) đăng nhập thành công từ IP 198.18.80.64
+2026-12-02T12:46:08.701+07:00 ERROR 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi hệ thống nghiêm trọng chưa được phân loại:
+
+org.springframework.dao.DataAccessResourceFailureException: QA audit unavailable
+	at com.englishcenter.admission.repository.CashConfirmationRepository.audit(CashConfirmationRepository.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.repository.CashConfirmationRepository$$SpringCGLIB$$0.audit(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.service.CashConfirmationTransactions.store(CashConfirmationTransactions.java:55) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.CashConfirmationTransactions$$SpringCGLIB$$0.store(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.service.CashConfirmationService.request(CashConfirmationService.java:21) ~[classes/:na]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl.approveManual(EnrollmentServiceImpl.java:243) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:716) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl$$SpringCGLIB$$0.approveManual(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.controller.EnrollmentController.approveManual(EnrollmentController.java:124) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:269) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:264) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44) ~[spring-security-config-6.3.3.jar:6.3.3]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.controller.EnrollmentController$$SpringCGLIB$$0.approveManual(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at com.englishcenter.admission.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:92) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-02T12:46:08.719+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=14, code=BOOK-1C7C145F-D7CF-4AA6-90AB-0A48DCB3C23C, max_students=25, status=OPEN
+2026-12-02T12:46:08.727+07:00  WARN 18663 --- [           main] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột phòng học: Phòng học bị trùng lịch với lớp 'QA booking' (Mã: BOOK-1C7C145F-D7CF-4AA6-90AB-0A48DCB3C23C, Mẫu ngày: DAILY, Ca: 08:00 - 09:00)
+2026-12-02T12:46:08.735+07:00  INFO 18663 --- [pool-7-thread-1] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=15, code=BOOK-634F0BCF-9939-416B-96F5-16A847E4ABAF, max_students=25, status=OPEN
+2026-12-02T12:46:08.854+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=41 (qa-759728d6-0e89-47e1-81b8-2943ed57a67f@example.test) đăng nhập thành công từ IP 198.18.116.34
+2026-12-02T12:46:09.637+07:00  INFO 18663 --- [pool-8-thread-1] c.e.a.service.impl.UserServiceImpl       : Đã tự động khởi tạo tài khoản học viên mới: ID=42, email=qa-c5945f77-3d47-41a0-b420-08af1f9a2b86-a@example.test, role=STUDENT
+2026-12-02T12:46:09.642+07:00  INFO 18663 --- [pool-8-thread-1] c.e.a.s.impl.EnrollmentServiceImpl       : Tạo đơn tuyển sinh thành công: enrollment_id=22, student_email=qa-c5945f77-3d47-41a0-b420-08af1f9a2b86-a@example.test, class_code=qa-c5945f77-3d47-41a0-b420-08af1f9a2b86
+2026-12-02T12:46:09.643+07:00  WARN 18663 --- [pool-8-thread-1] o.h.p.entity.AbstractEntityPersister     : HHH000502: The [clazz] property of the [com.englishcenter.admission.entity.Enrollment] entity was modified, but it won't be updated because the property is immutable.
+2026-12-02T12:46:09.643+07:00  WARN 18663 --- [pool-8-thread-1] o.h.p.entity.AbstractEntityPersister     : HHH000502: The [student] property of the [com.englishcenter.admission.entity.Enrollment] entity was modified, but it won't be updated because the property is immutable.
+2026-12-02T12:46:10.687+07:00  INFO 18663 --- [pool-9-thread-1] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=17, code=BOOK-DC807DE5-E6BA-450B-A68E-013920ABD7E7, max_students=25, status=OPEN
+2026-12-02T12:46:10.709+07:00  WARN 18663 --- [pool-9-thread-2] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột giảng viên: Giảng viên bị trùng lịch dạy với lớp 'QA booking' (Mã: BOOK-DC807DE5-E6BA-450B-A68E-013920ABD7E7, Mẫu ngày: DAILY, Ca: 08:00 - 09:00)
+2026-12-02T12:46:10.724+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=18, code=BOOK-849CD834-718B-4186-B2C4-0527000D8CF0, max_students=25, status=OPEN
+2026-12-02T12:46:10.735+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=19, code=BOOK-67F62894-F374-4C05-B6D9-FAF75B96978F, max_students=25, status=OPEN
+2026-12-02T12:46:10.743+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=20, code=BOOK-D21FAB4E-14A7-45D1-BF92-B835B62A821F, max_students=25, status=OPEN
+2026-12-02T12:46:10.865+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=48 (qa-cash-2fd7a7c8-4ca8-41b5-8ec8-3e941b3beff2@example.test) đăng nhập thành công từ IP 198.18.124.6
+2026-12-02T12:46:11.004+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=49 (qa-cash-dea5ed0f-66ab-4f8a-84c5-03c17c55c179@example.test) đăng nhập thành công từ IP 198.18.124.6
+2026-12-02T12:46:11.017+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CASH_CONFLICT] - Chứng từ hoặc yêu cầu tiền mặt đã tồn tại với dữ liệu khác; cần đối soát
+2026-12-02T12:46:11.138+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=52 (qa-cash-3e2506f2-3cea-4b85-896b-c117875575cc@example.test) đăng nhập thành công từ IP 198.18.178.23
+2026-12-02T12:46:11.151+07:00  INFO 18663 --- [o-auto-1-exec-4] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=25, new_hold_expires_at=2026-12-05T12:46:11.024121
+2026-12-02T12:46:11.266+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=53 (qa-cash-96d1ca52-9194-46b8-9ba9-811e682974ef@example.test) đăng nhập thành công từ IP 198.18.178.23
+2026-12-02T12:46:11.278+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_FULL] - Không còn chỗ để gia hạn giữ chỗ
+2026-12-02T12:46:11.391+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:11.512+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=67 (qa-cash-1e62dd08-f03b-4480-a110-699f291ccf08@example.test) đăng nhập thành công từ IP 198.18.21.122
+2026-12-02T12:46:11.527+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=37, class_id=27, approved_count=2/10
+2026-12-02T12:46:11.532+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:11.545+07:00  WARN 18663 --- [o-auto-1-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.551+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.557+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.562+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.567+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.573+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.578+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.583+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:11.590+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_NOT_FOUND] - Không tìm thấy lớp học ID: 2147483647
+2026-12-02T12:46:11.596+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_TEST_NOT_FOUND] - Không tìm thấy bộ đề khảo thí ID: 2147483647
+2026-12-02T12:46:11.674+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_ACCOUNT_LOCKED] - Tài khoản của bạn đã bị khóa, vui lòng liên hệ quản trị viên
+2026-12-02T12:46:11.790+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=70 (qa-cash-1d25c55e-d455-4912-a486-9defb1b88b60@example.test) đăng nhập thành công từ IP 198.18.133.155
+2026-12-02T12:46:11.902+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=71 (qa-cash-1cd7ecf5-0d14-4113-a0c3-4d9e8659bb21@example.test) đăng nhập thành công từ IP 198.18.133.155
+2026-12-02T12:46:12.021+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=72 (qa-cash-d51ec551-b57f-44a9-acc2-9319bf2c367e@example.test) đăng nhập thành công từ IP 198.18.133.155
+2026-12-02T12:46:12.051+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Truy cập bị từ chối: Access Denied
+2026-12-02T12:46:12.080+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Bộ lọc BI không hợp lệ; kỳ tối đa 366 ngày, không lấy ngày tương lai
+2026-12-02T12:46:12.094+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Bộ lọc BI không hợp lệ; kỳ tối đa 366 ngày, không lấy ngày tương lai
+2026-12-02T12:46:12.099+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Chưa có state history để truy vấn as_of quá khứ
+2026-12-02T12:46:12.105+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Dữ liệu yêu cầu không hợp lệ
+2026-12-02T12:46:12.242+07:00  INFO 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=83 (qa-cash-af50010e-b87e-4e2d-bde5-592b56756bc1@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.252+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:12.368+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=86 (qa-cash-a17a2994-7879-4924-a0e6-f1e948b293c3@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.380+07:00  WARN 18663 --- [o-auto-1-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:12.495+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=89 (qa-cash-c75bd864-fc45-4f03-a3b4-91296f3df2d8@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.506+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:12.622+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=92 (qa-cash-e4689da8-e2f2-4ca0-a5eb-b8155935ef62@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.632+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:12.745+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=95 (qa-cash-04f6c274-3eff-4136-83c7-775ca6aa7be1@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.756+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:12.873+07:00  INFO 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=98 (qa-cash-1cdfa671-93f7-400a-b521-528b60017fbe@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:12.886+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_EXPIRED] - Thời hạn giữ chỗ 48h của đơn đăng ký đã hết hạn
+2026-12-02T12:46:13.021+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=101 (qa-cash-313535b2-d735-4aa8-8f9a-b9cd16ed0533@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:13.032+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_NOT_OPEN] - Lớp học hiện không ở trạng thái mở đăng ký tuyển sinh
+2026-12-02T12:46:13.149+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=104 (qa-cash-b84b01dd-b37e-4532-8d24-59bc83b3f1d4@example.test) đăng nhập thành công từ IP 198.18.69.131
+2026-12-02T12:46:13.159+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Chưa có hóa đơn Finance để đối soát
+2026-12-02T12:46:13.174+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=63, class_id=39, approved_count=2/10
+2026-12-02T12:46:13.182+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=63, class_id=39, approved_count=2/10
+2026-12-02T12:46:13.430+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=115 (qa-8d8311b2-902e-42b3-b4ae-1db34395bf7d@example.test) đăng nhập thành công từ IP 198.18.238.82
+2026-12-02T12:46:13.436+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.security.JwtAuthenticationFilter   : Tài khoản người dùng ID 115 đã bị vô hiệu hóa hoặc khóa
+2026-12-02T12:46:13.553+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=118 (qa-cash-91796c69-f959-4601-b340-27a28ca8f098@example.test) đăng nhập thành công từ IP 198.18.231.196
+2026-12-02T12:46:13.580+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=73, class_id=44, approved_count=2/10
+2026-12-02T12:46:13.646+07:00  INFO 18663 --- [           main] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=119, email=qa-533537e9-5c0b-4a9f-9891-842695df43c1@example.test, role=TEACHER
+2026-12-02T12:46:13.660+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=75, class_id=45, approved_count=2/10
+2026-12-02T12:46:13.790+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=124 (qa-cash-f44a4124-6827-4045-8be8-8b5892604c0b@example.test) đăng nhập thành công từ IP 198.18.44.4
+2026-12-02T12:46:13.884+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=128, email=qa-staff-621a5819-ce18-4850-a647-3dfa7c7546f5@example.test, role=STAFF
+2026-12-02T12:46:13.947+07:00  INFO 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=128 (qa-staff-621a5819-ce18-4850-a647-3dfa7c7546f5@example.test) đăng nhập thành công từ IP 198.18.243.225
+2026-12-02T12:46:13.958+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Làm mới token thành công cho user ID=128 qua cơ chế Rotation
+2026-12-02T12:46:13.973+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=128 đã đăng xuất và thu hồi refresh token
+2026-12-02T12:46:13.979+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.security.JwtAuthenticationFilter   : Tài khoản người dùng ID 128 đã bị vô hiệu hóa hoặc khóa
+2026-12-02T12:46:14.037+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập bị chặn cho email qa-staff-621a5819-ce18-4850-a647-3dfa7c7546f5@example.test: tài khoản đã bị vô hiệu hóa
+2026-12-02T12:46:14.038+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_ACCOUNT_LOCKED] - Tài khoản của bạn đã bị khóa, vui lòng liên hệ quản trị viên
+2026-12-02T12:46:14.236+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=129 (qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test) đăng nhập thành công từ IP 198.18.193.126
+2026-12-02T12:46:14.295+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test: sai thông tin xác thực từ IP 198.18.193.126
+2026-12-02T12:46:14.297+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:14.355+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test: sai thông tin xác thực từ IP 198.18.193.126
+2026-12-02T12:46:14.356+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:14.413+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test: sai thông tin xác thực từ IP 198.18.193.126
+2026-12-02T12:46:14.414+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:14.475+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test: sai thông tin xác thực từ IP 198.18.193.126
+2026-12-02T12:46:14.476+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:14.533+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test: sai thông tin xác thực từ IP 198.18.193.126
+2026-12-02T12:46:14.534+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:14.542+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : Tạm khóa đăng nhập do Brute-force: IP=198.18.193.126, email=qa-b17440ff-0a87-40e6-ac5f-914b4827e9c2@example.test, failedIp=5, failedEmail=5
+2026-12-02T12:46:14.542+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_ACCOUNT_LOCKED] - Phát hiện nhiều lần đăng nhập thất bại liên tiếp. Hệ thống tạm khóa đăng nhập trong 15 phút để bảo vệ an toàn.
+2026-12-02T12:46:14.778+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=132 (qa-c6350277-2e5a-48ad-ba7a-d78315753c0e@example.test) đăng nhập thành công từ IP 198.18.172.125
+2026-12-02T12:46:14.785+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=132 đã bắt đầu lượt thi attempt_id=9, bộ đề ID=7, hết hạn lúc 2026-12-02T12:56:14.784976
+2026-12-02T12:46:14.791+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền nộp lượt thi này
+2026-12-02T12:46:14.798+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.s.impl.PlacementTestServiceImpl    : Chấm điểm bài thi thí sinh ID=132: Tổng=1.00, Nghe=0, Đọc=0, Ngữ pháp=1.00
+2026-12-02T12:46:14.801+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.s.impl.RecommendationServiceImpl   : Không tìm thấy quy tắc đề xuất phù hợp cho bộ đề ID=7 với điểm=1.00
+2026-12-02T12:46:14.807+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.s.impl.PlacementTestServiceImpl    : Đã ghi nhận nộp bài thi thành công: submission_id=1, attempt_id=9, total_score=1.00
+2026-12-02T12:46:14.815+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.s.impl.PlacementTestServiceImpl    : Lượt thi ID=9 đã nộp bài trước đó, từ chối nộp lại (INV-TST-02)
+2026-12-02T12:46:14.816+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_TEST_ALREADY_SUBMITTED] - Lượt thi này đã nộp bài trước đó, không thể nộp lại
+2026-12-02T12:46:14.819+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_EMAIL_UNVERIFIED] - Vui lòng xác minh email và thiết lập mật khẩu trước khi tiếp tục
+2026-12-02T12:46:14.834+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=82, class_id=49, approved_count=2/10
+2026-12-02T12:46:14.846+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=51, code=BOOK-45043A61-D0FB-4ED3-945F-F6387D46BF19, max_students=25, status=OPEN
+2026-12-02T12:46:14.852+07:00  INFO 18663 --- [           main] c.e.a.service.impl.RoomServiceImpl       : Cập nhật thông tin phòng học thành công: ID=12, code=qa-book-cba80627-7a1e-439b-b4b8-4131513d813f
+2026-12-02T12:46:14.970+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=140 (qa-cash-2c5bc0e7-ddc3-462e-991e-f95fcad28ece@example.test) đăng nhập thành công từ IP 198.18.95.166
+2026-12-02T12:46:14.979+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_EXPIRED] - Thời hạn giữ chỗ 48h của đơn đăng ký đã hết hạn
+2026-12-02T12:46:15.096+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=143 (qa-cash-b0956e69-4a8c-4263-a9fd-1a9b250bc4e5@example.test) đăng nhập thành công từ IP 198.18.95.166
+2026-12-02T12:46:15.108+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_FULL] - Lớp học đã đạt sĩ số tối đa, không thể nhận thêm
+2026-12-02T12:46:16.119+07:00  INFO 18663 --- [ool-18-thread-1] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=54, code=BOOK-D822C5CE-5DBC-42AA-92D7-6F9EB06C8033, max_students=25, status=OPEN
+2026-12-02T12:46:16.144+07:00  WARN 18663 --- [ool-18-thread-2] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột phòng học: Phòng học bị trùng lịch với lớp 'QA booking' (Mã: BOOK-D822C5CE-5DBC-42AA-92D7-6F9EB06C8033, Mẫu ngày: DAILY, Ca: 08:00 - 09:00)
+2026-12-02T12:46:16.275+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=155 (qa-cash-dd3fa3fe-9770-4c84-ab5f-c14ed78dece2@example.test) đăng nhập thành công từ IP 198.18.226.89
+2026-12-02T12:46:16.387+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=156 (qa-cash-ad5daf65-5339-41e6-b31b-e0bad0f907ae@example.test) đăng nhập thành công từ IP 198.18.226.89
+2026-12-02T12:46:16.397+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=98, new_hold_expires_at=2026-12-05T12:46:16.162789
+2026-12-02T12:46:16.401+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_CONFLICT] - Hạn giữ chỗ đã thay đổi; tải lại đơn trước khi gửi yêu cầu mới
+2026-12-02T12:46:16.469+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=159, email=qa-staff-b5a1b489-63d1-45fe-af46-b2eecf01a08a@example.test, role=TEACHER
+2026-12-02T12:46:16.530+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_USER_EMAIL_EXISTS] - Địa chỉ email 'qa-staff-b5a1b489-63d1-45fe-af46-b2eecf01a08a@example.test' đã tồn tại trong hệ thống
+2026-12-02T12:46:16.623+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:16.637+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:16.643+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: newPassword: Mật khẩu mới phải có tối thiểu 8 ký tự
+2026-12-02T12:46:16.646+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu cần tối thiểu 10 ký tự và không quá 72 byte UTF-8
+2026-12-02T12:46:16.713+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:16.773+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=168 (qa-c8bea5e8-b050-4d2d-a1c1-851379a77d98@example.test) đăng nhập thành công từ IP 198.18.215.214
+2026-12-02T12:46:16.855+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:16.859+07:00 ERROR 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=168 từ IP 198.18.215.214
+2026-12-02T12:46:16.861+07:00  WARN 18663 --- [o-auto-1-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:16.919+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=168 (qa-c8bea5e8-b050-4d2d-a1c1-851379a77d98@example.test) đăng nhập thành công từ IP 198.18.215.214
+2026-12-02T12:46:17.932+07:00  INFO 18663 --- [ool-22-thread-1] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=62, code=BOOK-494AE9DE-8FC3-418F-B0A5-B966ECB6634F, max_students=25, status=OPEN
+2026-12-02T12:46:17.957+07:00  INFO 18663 --- [ool-22-thread-2] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=63, code=BOOK-D94FD40A-A5A1-40C1-9239-9503D7729DAE, max_students=25, status=OPEN
+2026-12-02T12:46:18.048+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=110, class_id=65, approved_count=2/10
+2026-12-02T12:46:18.246+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=174 (qa-50ad053e-1faf-4abf-9739-67c2281f15be@example.test) đăng nhập thành công từ IP 198.18.167.11
+2026-12-02T12:46:18.254+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=174 đã bắt đầu lượt thi attempt_id=16, bộ đề ID=10, hết hạn lúc 2026-12-02T12:56:18.252903
+2026-12-02T12:46:18.265+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.s.impl.PlacementTestServiceImpl    : Chấm điểm bài thi thí sinh ID=174: Tổng=1.00, Nghe=0, Đọc=0, Ngữ pháp=1.00
+2026-12-02T12:46:19.267+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.s.impl.RecommendationServiceImpl   : Không tìm thấy quy tắc đề xuất phù hợp cho bộ đề ID=10 với điểm=1.00
+2026-12-02T12:46:19.268+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.s.impl.PlacementTestServiceImpl    : Đã ghi nhận nộp bài thi thành công: submission_id=2, attempt_id=16, total_score=1.00
+2026-12-02T12:46:19.289+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.s.impl.PlacementTestServiceImpl    : Lượt thi ID=16 đã nộp bài trước đó, từ chối nộp lại (INV-TST-02)
+2026-12-02T12:46:19.289+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_TEST_ALREADY_SUBMITTED] - Lượt thi này đã nộp bài trước đó, không thể nộp lại
+2026-12-02T12:46:19.304+07:00  INFO 18663 --- [ool-26-thread-1] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=112, class_id=66, approved_count=2/10
+2026-12-02T12:46:19.424+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=179 (qa-cash-1bde40c7-efb9-4b21-91d7-ee1f6f37fc59@example.test) đăng nhập thành công từ IP 198.18.226.211
+2026-12-02T12:46:19.538+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=180 (qa-cash-2942577c-ab10-4510-aca3-119839949c5c@example.test) đăng nhập thành công từ IP 198.18.226.211
+2026-12-02T12:46:19.656+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=181 (qa-cash-0ea2ec12-010d-463f-b831-deba141ae54f@example.test) đăng nhập thành công từ IP 198.18.226.211
+2026-12-02T12:46:19.662+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: receiptNumber: Cần mã chứng từ để chống ghi nhận trùng
+2026-12-02T12:46:19.669+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: amountReceived: Số tiền thực thu phải lớn hơn 0
+2026-12-02T12:46:19.674+07:00  WARN 18663 --- [o-auto-1-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: paymentMethod: Luồng này chỉ tiếp nhận tiền mặt CASH
+2026-12-02T12:46:19.683+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: amountReceived: numeric value out of bounds (<12 digits>.<2 digits> expected)
+2026-12-02T12:46:19.794+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=182 (qa-cash-cae3a5a9-2787-4aa0-add4-f73b84698cc7@example.test) đăng nhập thành công từ IP 198.18.226.211
+2026-12-02T12:46:19.931+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=184 (qa-session-4fc855ee-73e1-48d4-906a-b78f45872e10@example.test) đăng nhập thành công từ IP 198.18.173.226
+2026-12-02T12:46:20.042+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=185 (qa-session-03830456-3e5e-4069-9629-0cd60c5fe12e@example.test) đăng nhập thành công từ IP 198.18.173.226
+2026-12-02T12:46:20.050+07:00  WARN 18663 --- [o-auto-1-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền thực hiện chức năng này
+2026-12-02T12:46:20.059+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=184 đã đăng xuất và thu hồi refresh token
+2026-12-02T12:46:20.069+07:00 ERROR 18663 --- [o-auto-1-exec-4] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=184 từ IP 198.18.173.226
+2026-12-02T12:46:20.071+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:20.132+07:00  INFO 18663 --- [o-auto-1-exec-9] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=187, email=qa-staff-43f78302-b885-4edb-b943-8a4aacca7248@example.test, role=STAFF
+2026-12-02T12:46:20.191+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=187 (qa-staff-43f78302-b885-4edb-b943-8a4aacca7248@example.test) đăng nhập thành công từ IP 198.18.122.236
+2026-12-02T12:46:20.988+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:21.103+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=190 (qa-cash-3ec7eeb6-3b43-4343-86a7-9541517b52eb@example.test) đăng nhập thành công từ IP 198.18.102.179
+2026-12-02T12:46:21.229+07:00  INFO 18663 --- [o-auto-1-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=193 (qa-cash-0712c8ae-724b-42bf-8ee5-1a21a0afb928@example.test) đăng nhập thành công từ IP 198.18.142.8
+2026-12-02T12:46:21.251+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_NOT_OPEN] - Lớp học hiện không ở trạng thái mở đăng ký tuyển sinh
+2026-12-02T12:46:21.370+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=199, email=qa-staff-e2947fa0-5e1f-4e01-89d4-f1b67cccf541@example.test, role=STAFF
+2026-12-02T12:46:21.502+07:00  INFO 18663 --- [o-auto-1-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=199 (qa-staff-e2947fa0-5e1f-4e01-89d4-f1b67cccf541@example.test) đăng nhập thành công từ IP 198.18.213.19
+2026-12-02T12:46:21.654+07:00  INFO 18663 --- [o-auto-1-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=211 (qa-session-ec76fb78-c581-4f26-8125-7bcf5d8b5801@example.test) đăng nhập thành công từ IP 198.18.156.172
+2026-12-02T12:46:21.659+07:00  WARN 18663 --- [o-auto-1-exec-5] c.e.admission.security.JwtTokenProvider  : JWT đã hết hạn sử dụng
+2026-12-02T12:46:21.667+07:00  INFO 18663 --- [-auto-1-exec-10] c.e.a.service.impl.AuthServiceImpl       : Làm mới token thành công cho user ID=211 qua cơ chế Rotation
+2026-12-02T12:46:21.674+07:00  INFO 18663 --- [o-auto-1-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=211 đã đăng xuất và thu hồi refresh token
+2026-12-02T12:46:21.679+07:00 ERROR 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=211 từ IP 198.18.156.172
+2026-12-02T12:46:21.681+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:21.871+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=212 (qa-7f6935cd-a4f8-46dc-b2b6-f85273e5faa1@example.test) đăng nhập thành công từ IP 198.18.33.122
+2026-12-02T12:46:21.878+07:00  INFO 18663 --- [o-auto-1-exec-4] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=212 đã bắt đầu lượt thi attempt_id=20, bộ đề ID=14, hết hạn lúc 2026-12-02T12:56:21.877665
+2026-12-02T12:46:24.935+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.a.s.impl.PlacementTestServiceImpl    : Lượt thi ID=20 đã hết thời gian (expires_at=2026-12-02T12:46:24.882792)
+2026-12-02T12:46:24.937+07:00  WARN 18663 --- [o-auto-1-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_ATTEMPT_EXPIRED] - Lượt thi đã hết thời gian làm bài quy định
+2026-12-02T12:46:25.053+07:00  INFO 18663 --- [o-auto-1-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=213 (qa-session-a6611c05-90f9-4b1c-b2c7-cb8fb99aa1c8@example.test) đăng nhập thành công từ IP 198.18.250.67
+2026-12-02T12:46:25.073+07:00  INFO 18663 --- [o-auto-1-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=213 đã đăng xuất và thu hồi refresh token
+2026-12-02T12:46:25.084+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=76, code=BOOK-B3CCD745-71CD-43E1-A1B3-5D10ACE42DC0, max_students=10, status=OPEN
+2026-12-02T12:46:26.089+07:00  INFO 18663 --- [ool-32-thread-1] c.e.a.service.impl.ClassServiceImpl      : Cập nhật thông tin lớp học ID=76 thành công
+2026-12-02T12:46:26.284+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=231 (qa-cash-dec95878-82e0-4384-8140-c32062fc4128@example.test) đăng nhập thành công từ IP 198.18.112.137
+2026-12-02T12:46:26.293+07:00  WARN 18663 --- [o-auto-1-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_EXPIRED] - Thời hạn giữ chỗ 48h của đơn đăng ký đã hết hạn
+2026-12-02T12:46:26.306+07:00  WARN 18663 --- [-auto-1-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Callback thiếu bằng chứng hoặc không phải PAID
+2026-12-02T12:46:26.309+07:00  WARN 18663 --- [o-auto-1-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Callback thiếu bằng chứng hoặc không phải PAID
+2026-12-02T12:46:26.313+07:00  WARN 18663 --- [o-auto-1-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Callback thiếu bằng chứng hoặc không phải PAID
+2026-12-02T12:46:26.316+07:00  WARN 18663 --- [o-auto-1-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Callback thiếu bằng chứng hoặc không phải PAID
+2026-12-02T12:46:26.322+07:00  WARN 18663 --- [o-auto-1-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Invoice/thời điểm không khớp chu kỳ hiện hành; cần đối soát
+2026-12-02T12:46:26.326+07:00  WARN 18663 --- [o-auto-1-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Callback thiếu bằng chứng hoặc không phải PAID
+2026-12-02T12:46:26.334+07:00  INFO 18663 --- [o-auto-1-exec-1] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=146, class_id=83, approved_count=2/10
+2026-12-02T12:46:26.344+07:00  INFO 18663 --- [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-02T12:46:26.345+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-02T12:46:26.346+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-02T12:46:26.364+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : Starting AdmissionPostgresTest using Java 21.0.13.1 with PID 18663 (started by tamdae in /tmp/admission-backend-test)
+2026-12-02T12:46:26.364+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T12:46:26.440+07:00  INFO 18663 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-02T12:46:26.453+07:00  INFO 18663 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 14 JPA repository interfaces.
+2026-12-02T12:46:26.506+07:00  INFO 18663 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-02T12:46:26.507+07:00  INFO 18663 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T12:46:26.507+07:00  INFO 18663 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-12-02T12:46:26.512+07:00  INFO 18663 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T12:46:26.512+07:00  INFO 18663 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 147 ms
+2026-12-02T12:46:26.546+07:00  INFO 18663 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-02T12:46:26.547+07:00  INFO 18663 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-02T12:46:26.551+07:00  INFO 18663 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-02T12:46:26.551+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T12:46:26.556+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@45353403
+2026-12-02T12:46:26.557+07:00  INFO 18663 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T12:46:26.658+07:00  INFO 18663 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-02T12:46:26.659+07:00  INFO 18663 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-02T12:46:26.865+07:00  WARN 18663 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-02T12:46:26.869+07:00  INFO 18663 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-02T12:46:26.934+07:00  INFO 18663 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 42525 (http) with context path '/'
+2026-12-02T12:46:26.937+07:00  INFO 18663 --- [           main] c.e.a.service.AdmissionPostgresTest      : Started AdmissionPostgresTest in 0.584 seconds (process running for 27.479)
+2026-12-02T12:46:26.970+07:00  INFO 18663 --- [           main] c.e.a.config.AdmissionSchemaInitializer  : Đã đồng bộ 6 script migration cho schema admission
+2026-12-02T12:46:26.978+07:00  INFO 18663 --- [o-auto-2-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T12:46:26.979+07:00  INFO 18663 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T12:46:26.979+07:00  INFO 18663 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-02T12:46:27.019+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=148, class_id=84, approved_count=2/10
+2026-12-02T12:46:27.171+07:00  INFO 18663 --- [o-auto-2-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=238 (qa-session-b430c801-08fe-45bb-8bda-d50612183791@example.test) đăng nhập thành công từ IP 198.18.146.242
+2026-12-02T12:46:27.801+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.AuthServiceImpl       : Làm mới token thành công cho user ID=238 qua cơ chế Rotation
+2026-12-02T12:46:27.802+07:00 ERROR 18663 --- [o-auto-2-exec-5] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=238 từ IP 198.18.146.242
+2026-12-02T12:46:27.809+07:00  WARN 18663 --- [o-auto-2-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:27.816+07:00 ERROR 18663 --- [o-auto-2-exec-7] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=238 từ IP 198.18.146.242
+2026-12-02T12:46:27.818+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:27.935+07:00  INFO 18663 --- [o-auto-2-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=241 (qa-cash-7a49884e-83b1-4902-b884-8285178d9a47@example.test) đăng nhập thành công từ IP 198.18.143.34
+2026-12-02T12:46:27.946+07:00  INFO 18663 --- [ool-35-thread-2] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=150, class_id=85, approved_count=2/10
+2026-12-02T12:46:27.952+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:28.069+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=244 (qa-cash-1ac466a9-7c33-4e6d-8b0a-e2f9f4638faf@example.test) đăng nhập thành công từ IP 198.18.143.34
+2026-12-02T12:46:28.074+07:00  INFO 18663 --- [ool-36-thread-2] c.e.a.s.impl.EnrollmentServiceImpl       : Đã hủy đơn đăng ký: enrollment_id=152, reason=QA race
+2026-12-02T12:46:28.078+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:28.191+07:00  INFO 18663 --- [o-auto-2-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=247 (qa-cash-7f99abe9-38cc-478d-93dd-e648f49bfbb5@example.test) đăng nhập thành công từ IP 198.18.143.34
+2026-12-02T12:46:28.206+07:00  WARN 18663 --- [o-auto-2-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_NOT_OPEN] - Lớp học hiện không ở trạng thái mở đăng ký tuyển sinh
+2026-12-02T12:46:28.319+07:00  INFO 18663 --- [o-auto-2-exec-3] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=250 (qa-cash-b6d4f853-0bb7-4367-8d4c-643804116a0e@example.test) đăng nhập thành công từ IP 198.18.143.34
+2026-12-02T12:46:28.330+07:00  INFO 18663 --- [ool-38-thread-2] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=156, class_id=88, approved_count=2/10
+2026-12-02T12:46:28.335+07:00  WARN 18663 --- [o-auto-2-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:28.540+07:00  INFO 18663 --- [o-auto-2-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=251 (qa-96ad5635-a766-496e-8bdf-b7c56cf54fbd@example.test) đăng nhập thành công từ IP 198.18.238.241
+2026-12-02T12:46:28.596+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-96ad5635-a766-496e-8bdf-b7c56cf54fbd@example.test: sai thông tin xác thực từ IP 198.18.238.241
+2026-12-02T12:46:28.597+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:28.714+07:00  INFO 18663 --- [o-auto-2-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=254 (qa-cash-13b56b0e-bbd9-4e3a-8f09-5dfedef40925@example.test) đăng nhập thành công từ IP 198.18.70.36
+2026-12-02T12:46:28.926+07:00  INFO 18663 --- [o-auto-2-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=255 (qa-6e6722ca-c7d2-433f-804b-77b331b58af4@example.test) đăng nhập thành công từ IP 198.18.77.23
+2026-12-02T12:46:28.985+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:29.155+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-6e6722ca-c7d2-433f-804b-77b331b58af4@example.test: sai thông tin xác thực từ IP 198.18.77.23
+2026-12-02T12:46:29.156+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:29.212+07:00  INFO 18663 --- [o-auto-2-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=255 (qa-6e6722ca-c7d2-433f-804b-77b331b58af4@example.test) đăng nhập thành công từ IP 198.18.77.23
+2026-12-02T12:46:29.332+07:00  INFO 18663 --- [o-auto-2-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=260 (qa-cash-0c1fd533-0348-4564-9988-587802858ac7@example.test) đăng nhập thành công từ IP 198.18.223.123
+2026-12-02T12:46:29.345+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CASH_CONFLICT] - Chứng từ hoặc yêu cầu tiền mặt đã tồn tại với dữ liệu khác; cần đối soát
+2026-12-02T12:46:29.355+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: phone: Số điện thoại không được để trống
+2026-12-02T12:46:29.360+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: gender: Giới tính không được để trống
+2026-12-02T12:46:29.364+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: dateOfBirth: Ngày sinh không được để trống
+2026-12-02T12:46:29.369+07:00  WARN 18663 --- [o-auto-2-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: fullName: Họ và tên không được để trống
+2026-12-02T12:46:29.373+07:00  WARN 18663 --- [o-auto-2-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: email: Email không được để trống
+2026-12-02T12:46:29.378+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: password: Mật khẩu không được để trống
+2026-12-02T12:46:29.382+07:00  WARN 18663 --- [o-auto-2-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: role: Vai trò không được để trống
+2026-12-02T12:46:29.387+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: phone: Số điện thoại không được để trống
+2026-12-02T12:46:29.391+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: gender: Giới tính phải là MALE, FEMALE hoặc OTHER
+2026-12-02T12:46:29.398+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Định dạng dữ liệu JSON không hợp lệ
+2026-12-02T12:46:29.403+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: role: Vai trò chỉ được phép là STAFF hoặc TEACHER
+2026-12-02T12:46:29.407+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: role: Vai trò chỉ được phép là STAFF hoặc TEACHER
+2026-12-02T12:46:29.411+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: email: Định dạng email không hợp lệ
+2026-12-02T12:46:29.416+07:00  WARN 18663 --- [o-auto-2-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu ban đầu không được vượt quá 72 byte UTF-8
+2026-12-02T12:46:30.429+07:00  INFO 18663 --- [ool-42-thread-1] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=92, code=BOOK-2DD1CC7F-112F-4D88-B9D2-5883ED9FEA53, max_students=25, status=OPEN
+2026-12-02T12:46:30.567+07:00  INFO 18663 --- [o-auto-2-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=265 (qa-cash-a6149c0f-7d5d-4f75-9d71-447c98351bca@example.test) đăng nhập thành công từ IP 198.18.36.215
+2026-12-02T12:46:30.575+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_EXPIRED] - Thời hạn giữ chỗ 48h của đơn đăng ký đã hết hạn
+2026-12-02T12:46:30.586+07:00  INFO 18663 --- [           main] c.e.a.service.impl.UserServiceImpl       : Học viên với email qa-81fbdd92-0650-4daf-8990-947f631fa49ba@example.test đã tồn tại (ID=266), tiến hành tái sử dụng tài khoản
+2026-12-02T12:46:30.714+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=272 (qa-cash-cfd52611-be59-4190-842b-7bc1bf213189@example.test) đăng nhập thành công từ IP 198.18.112.61
+2026-12-02T12:46:30.828+07:00  INFO 18663 --- [o-auto-2-exec-8] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=273 (qa-cash-264ec3ed-2545-42b6-b9ed-cf806c40ba08@example.test) đăng nhập thành công từ IP 198.18.112.61
+2026-12-02T12:46:30.834+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Truy cập bị từ chối: Access Denied
+2026-12-02T12:46:30.944+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=274 (qa-cash-f1a774fd-0912-4097-a9da-a13e20626247@example.test) đăng nhập thành công từ IP 198.18.112.61
+2026-12-02T12:46:30.950+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Truy cập bị từ chối: Access Denied
+2026-12-02T12:46:30.954+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: extendedHours: Số giờ gia hạn tối thiểu là 1 giờ
+2026-12-02T12:46:30.958+07:00  WARN 18663 --- [o-auto-2-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: extendedHours: Số giờ gia hạn tối đa là 72 giờ (3 ngày)
+2026-12-02T12:46:30.962+07:00  WARN 18663 --- [o-auto-2-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: reason: Lý do gia hạn không được để trống; reason: Lý do gia hạn phải có tối thiểu 5 ký tự để đối soát học vụ
+2026-12-02T12:46:30.967+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Dữ liệu đầu vào không hợp lệ: expectedHoldExpiresAt: Cần hạn giữ chỗ đang hiển thị để chống gia hạn lặp; vui lòng tải lại đơn
+2026-12-02T12:46:30.975+07:00  WARN 18663 --- [o-auto-2-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:30.982+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:30.990+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:30.998+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:31.007+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:31.020+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=172, class_id=97, approved_count=2/10
+2026-12-02T12:46:31.144+07:00  INFO 18663 --- [o-auto-2-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=277 (qa-session-a7123310-3b92-4259-bd9e-bd26c82eadec@example.test) đăng nhập thành công từ IP 198.18.53.191
+2026-12-02T12:46:31.155+07:00  WARN 18663 --- [o-auto-2-exec-5] c.e.a.security.JwtAuthenticationFilter   : Tài khoản người dùng ID 277 đã bị vô hiệu hóa hoặc khóa
+2026-12-02T12:46:31.159+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_ACCOUNT_LOCKED] - Tài khoản của bạn đã bị khóa, không thể làm mới phiên
+2026-12-02T12:46:31.221+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=279, email=qa-staff-795187d5-bd7f-46d7-949e-012da1b3ede9@example.test, role=STAFF
+2026-12-02T12:46:31.280+07:00  INFO 18663 --- [o-auto-2-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=279 (qa-staff-795187d5-bd7f-46d7-949e-012da1b3ede9@example.test) đăng nhập thành công từ IP 198.18.191.115
+2026-12-02T12:46:31.346+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:31.351+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu cần tối thiểu 10 ký tự và không quá 72 byte UTF-8
+2026-12-02T12:46:31.408+07:00  WARN 18663 --- [o-auto-2-exec-4] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu mới phải khác mật khẩu hiện tại
+2026-12-02T12:46:31.550+07:00 ERROR 18663 --- [o-auto-2-exec-8] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=279 từ IP 198.18.191.115
+2026-12-02T12:46:31.553+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:31.561+07:00  WARN 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:31.624+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-staff-795187d5-bd7f-46d7-949e-012da1b3ede9@example.test: sai thông tin xác thực từ IP 198.18.191.115
+2026-12-02T12:46:31.626+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:31.683+07:00  INFO 18663 --- [o-auto-2-exec-4] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=279 (qa-staff-795187d5-bd7f-46d7-949e-012da1b3ede9@example.test) đăng nhập thành công từ IP 198.18.191.115
+2026-12-02T12:46:31.756+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.UserServiceImpl       : Quản trị viên đã tạo mới tài khoản nhân sự: ID=281, email=qa-staff-a0b22ff2-28f4-46c3-b866-e9cf5f083922@example.test, role=TEACHER
+2026-12-02T12:46:31.815+07:00  INFO 18663 --- [o-auto-2-exec-7] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=281 (qa-staff-a0b22ff2-28f4-46c3-b866-e9cf5f083922@example.test) đăng nhập thành công từ IP 198.18.191.115
+2026-12-02T12:46:31.880+07:00  WARN 18663 --- [-auto-2-exec-10] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:31.886+07:00  WARN 18663 --- [o-auto-2-exec-1] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu cần tối thiểu 10 ký tự và không quá 72 byte UTF-8
+2026-12-02T12:46:31.943+07:00  WARN 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Mật khẩu mới phải khác mật khẩu hiện tại
+2026-12-02T12:46:32.059+07:00 ERROR 18663 --- [o-auto-2-exec-3] c.e.a.service.impl.AuthServiceImpl       : CẢNH BÁO BẢO MẬT: Phát hiện tái sử dụng Refresh Token đã bị thu hồi của user ID=281 từ IP 198.18.191.115
+2026-12-02T12:46:32.060+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Phiên làm việc đã bị thu hồi hoặc phát hiện bất thường bảo mật
+2026-12-02T12:46:32.067+07:00  WARN 18663 --- [o-auto-2-exec-6] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_INVALID] - Token xác thực không hợp lệ hoặc đã bị thu hồi
+2026-12-02T12:46:32.131+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.service.impl.AuthServiceImpl       : Đăng nhập thất bại cho email qa-staff-a0b22ff2-28f4-46c3-b866-e9cf5f083922@example.test: sai thông tin xác thực từ IP 198.18.191.115
+2026-12-02T12:46:32.132+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_INVALID_CREDENTIALS] - Email hoặc mật khẩu không chính xác
+2026-12-02T12:46:32.191+07:00  INFO 18663 --- [o-auto-2-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=281 (qa-staff-a0b22ff2-28f4-46c3-b866-e9cf5f083922@example.test) đăng nhập thành công từ IP 198.18.191.115
+2026-12-02T12:46:32.316+07:00  INFO 18663 --- [o-auto-2-exec-1] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=284 (qa-cash-421e3e2f-ee47-4cfc-b4f0-f447770a77aa@example.test) đăng nhập thành công từ IP 198.18.142.199
+2026-12-02T12:46:32.325+07:00 ERROR 18663 --- [o-auto-2-exec-2] c.e.a.c.e.GlobalExceptionHandler         : Lỗi hệ thống nghiêm trọng chưa được phân loại:
+
+org.springframework.dao.DataAccessResourceFailureException: QA hold audit
+	at com.englishcenter.admission.repository.HoldExtensionAuditRepository.extended(HoldExtensionAuditRepository.java:20) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.repository.HoldExtensionAuditRepository$$SpringCGLIB$$0.extended(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl.applyHoldExtension(EnrollmentServiceImpl.java:385) ~[classes/:na]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl.lambda$extendHold$7(EnrollmentServiceImpl.java:332) ~[classes/:na]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl.extendHold(EnrollmentServiceImpl.java:332) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:716) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.impl.EnrollmentServiceImpl$$SpringCGLIB$$0.extendHold(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.controller.EnrollmentController.extendHold(EnrollmentController.java:108) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:269) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:264) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:197) ~[spring-security-core-6.3.3.jar:6.3.3]
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44) ~[spring-security-config-6.3.3.jar:6.3.3]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.controller.EnrollmentController$$SpringCGLIB$$0.extendHold(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at com.englishcenter.admission.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:92) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-02T12:46:32.336+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=176, class_id=99, approved_count=2/10
+2026-12-02T12:46:32.460+07:00  INFO 18663 --- [o-auto-2-exec-4] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=289 (qa-cash-a0c71876-fc16-4120-87e2-3603a39dc1e0@example.test) đăng nhập thành công từ IP 198.18.12.108
+2026-12-02T12:46:32.519+07:00  INFO 18663 --- [ool-44-thread-2] c.e.a.service.impl.UserServiceImpl       : Đã tự động khởi tạo tài khoản học viên mới: ID=290, email=qa-hold-f9e88039-9649-445b-a3ed-b0b09f91957f@example.test, role=STUDENT
+2026-12-02T12:46:32.523+07:00  INFO 18663 --- [ool-44-thread-2] c.e.a.s.impl.EnrollmentServiceImpl       : Tạo đơn tuyển sinh thành công: enrollment_id=180, student_email=qa-hold-f9e88039-9649-445b-a3ed-b0b09f91957f@example.test, class_code=qa-f2ba41dc-e92d-44ec-8d1d-9c3eefdb00ac
+2026-12-02T12:46:32.523+07:00  WARN 18663 --- [ool-44-thread-2] o.h.p.entity.AbstractEntityPersister     : HHH000502: The [clazz] property of the [com.englishcenter.admission.entity.Enrollment] entity was modified, but it won't be updated because the property is immutable.
+2026-12-02T12:46:32.523+07:00  WARN 18663 --- [ool-44-thread-2] o.h.p.entity.AbstractEntityPersister     : HHH000502: The [student] property of the [com.englishcenter.admission.entity.Enrollment] entity was modified, but it won't be updated because the property is immutable.
+2026-12-02T12:46:32.525+07:00  WARN 18663 --- [o-auto-2-exec-3] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_HOLD_EXPIRED] - Thời hạn giữ chỗ 48h của đơn đăng ký đã hết hạn
+2026-12-02T12:46:32.643+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=293 (qa-cash-daa8c262-4596-45b0-ac36-07e0c566fffd@example.test) đăng nhập thành công từ IP 198.18.82.59
+2026-12-02T12:46:32.851+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_INVALID_STATE_TRANSITION] - Chuyển trạng thái đơn không hợp lệ theo quy trình nghiệp vụ
+2026-12-02T12:46:32.863+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=183, class_id=102, approved_count=2/10
+2026-12-02T12:46:32.979+07:00  INFO 18663 --- [o-auto-2-exec-5] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=298 (qa-cash-8e2ffbb2-57d2-4555-8245-8447f0210e2f@example.test) đăng nhập thành công từ IP 198.18.215.35
+2026-12-02T12:46:32.988+07:00  INFO 18663 --- [o-auto-2-exec-8] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=185, new_hold_expires_at=2026-12-05T12:46:32.870131
+2026-12-02T12:46:33.100+07:00  INFO 18663 --- [o-auto-2-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=299 (qa-cash-4dc56260-6ad4-41e4-bd81-687c61624544@example.test) đăng nhập thành công từ IP 198.18.215.35
+2026-12-02T12:46:33.108+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=185, new_hold_expires_at=2026-12-06T12:46:32.870131
+2026-12-02T12:46:33.182+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=187, class_id=104, approved_count=2/10
+2026-12-02T12:46:33.195+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=189, class_id=105, approved_count=2/10
+2026-12-02T12:46:33.320+07:00  INFO 18663 --- [o-auto-2-exec-2] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=307 (qa-cash-b5a05d69-fd16-43fe-b540-8b511930bc04@example.test) đăng nhập thành công từ IP 198.18.217.56
+2026-12-02T12:46:33.329+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_CLASS_NOT_OPEN] - Lớp học hiện không ở trạng thái mở đăng ký tuyển sinh
+2026-12-02T12:46:33.400+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_TOKEN_EXPIRED] - Phiên làm việc đã hết hạn, vui lòng làm mới token
+2026-12-02T12:46:33.532+07:00  INFO 18663 --- [o-auto-2-exec-9] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=313 (qa-cash-1c39e40f-b3c8-43b4-927b-96a86167e1f6@example.test) đăng nhập thành công từ IP 198.18.91.203
+2026-12-02T12:46:36.835+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.s.impl.EnrollmentServiceImpl       : Gia hạn giữ chỗ thành công: enrollment_id=195, new_hold_expires_at=2026-12-03T12:46:36.534667
+2026-12-02T12:46:37.049+07:00  INFO 18663 --- [o-auto-2-exec-6] c.e.a.service.impl.AuthServiceImpl       : Người dùng ID=314 (qa-d438a0f3-a672-4583-953a-f55625dc9cac@example.test) đăng nhập thành công từ IP 198.18.220.19
+2026-12-02T12:46:37.056+07:00  INFO 18663 --- [o-auto-2-exec-2] c.e.a.s.impl.PlacementTestServiceImpl    : Thí sinh ID=314 đã bắt đầu lượt thi attempt_id=21, bộ đề ID=15, hết hạn lúc 2026-12-02T12:56:37.055312
+2026-12-02T12:46:37.074+07:00  WARN 18663 --- [o-auto-2-exec-7] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - Bắt buộc cung cấp attempt_id
+2026-12-02T12:46:37.080+07:00  WARN 18663 --- [o-auto-2-exec-5] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền thực hiện chức năng này
+2026-12-02T12:46:37.084+07:00  WARN 18663 --- [o-auto-2-exec-8] c.e.a.c.e.GlobalExceptionHandler         : Định dạng dữ liệu JSON không hợp lệ
+2026-12-02T12:46:37.094+07:00  INFO 18663 --- [o-auto-2-exec-9] c.e.a.s.impl.PlacementTestServiceImpl    : Chấm điểm bài thi thí sinh ID=314: Tổng=1.00, Nghe=0, Đọc=0, Ngữ pháp=1.00
+2026-12-02T12:46:37.095+07:00 ERROR 18663 --- [o-auto-2-exec-9] c.e.a.c.e.GlobalExceptionHandler         : Lỗi hệ thống nghiêm trọng chưa được phân loại:
+
+java.lang.IllegalStateException: QA grading failure
+	at com.englishcenter.admission.service.AdmissionPostgresTest.lambda$placementGradingFailureLeavesAttemptRetryable$97(AdmissionPostgresTest.java:1234) ~[test-classes/:na]
+	at org.mockito.internal.stubbing.StubbedInvocationMatcher.answer(StubbedInvocationMatcher.java:42) ~[mockito-core-5.11.0.jar:na]
+	at org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:103) ~[mockito-core-5.11.0.jar:na]
+	at org.mockito.internal.handler.NullResultGuardian.handle(NullResultGuardian.java:29) ~[mockito-core-5.11.0.jar:na]
+	at org.mockito.internal.handler.InvocationNotifierHandler.handle(InvocationNotifierHandler.java:34) ~[mockito-core-5.11.0.jar:na]
+	at org.mockito.internal.creation.bytebuddy.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:82) ~[mockito-core-5.11.0.jar:na]
+	at org.mockito.internal.creation.bytebuddy.MockMethodAdvice.handle(MockMethodAdvice.java:134) ~[mockito-core-5.11.0.jar:na]
+	at com.englishcenter.admission.service.impl.RecommendationServiceImpl.getRecommendation(RecommendationServiceImpl.java:126) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.impl.RecommendationServiceImpl$$SpringCGLIB$$0.getRecommendation(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.service.impl.PlacementTestServiceImpl.submitAndGrade(PlacementTestServiceImpl.java:218) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.impl.PlacementTestServiceImpl$$SpringCGLIB$$0.submitAndGrade(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.service.PublicPlacementTestService.submitAndGrade(PublicPlacementTestService.java:66) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.13.jar:6.1.13]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.13.jar:6.1.13]
+	at com.englishcenter.admission.service.PublicPlacementTestService$$SpringCGLIB$$0.submitAndGrade(<generated>) ~[classes/:na]
+	at com.englishcenter.admission.controller.PlacementTestController.submitTest(PlacementTestController.java:97) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at com.englishcenter.admission.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:92) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.3.jar:6.3.3]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.30.jar:10.1.30]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-02T12:46:37.104+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.s.impl.PlacementTestServiceImpl    : Chấm điểm bài thi thí sinh ID=314: Tổng=1.00, Nghe=0, Đọc=0, Ngữ pháp=1.00
+2026-12-02T12:46:37.107+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.s.impl.RecommendationServiceImpl   : Không tìm thấy quy tắc đề xuất phù hợp cho bộ đề ID=15 với điểm=1.00
+2026-12-02T12:46:37.111+07:00  INFO 18663 --- [-auto-2-exec-10] c.e.a.s.impl.PlacementTestServiceImpl    : Đã ghi nhận nộp bài thi thành công: submission_id=5, attempt_id=21, total_score=1.00
+2026-12-02T12:46:37.129+07:00  INFO 18663 --- [           main] c.e.a.s.impl.EnrollmentServiceImpl       : Duyệt đơn đăng ký thành công: enrollment_id=197, class_id=109, approved_count=2/10
+2026-12-02T12:46:37.139+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=110, code=BOOK-01231C54-3379-40BD-AD41-CC0F6387BC7E, max_students=25, status=OPEN
+2026-12-02T12:46:37.144+07:00  INFO 18663 --- [           main] c.e.a.service.impl.ClassServiceImpl      : Mở lớp học mới thành công: ID=111, code=BOOK-6E49F7E7-4F20-4421-87BB-3428BFE4B25D, max_students=25, status=OPEN
+2026-12-02T12:46:38.150+07:00  INFO 18663 --- [ool-51-thread-1] c.e.a.service.impl.ClassServiceImpl      : Cập nhật thông tin lớp học ID=110 thành công
+2026-12-02T12:46:38.175+07:00  WARN 18663 --- [ool-51-thread-2] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột phòng học: Phòng học bị trùng lịch với lớp 'QA booking' (Mã: BOOK-01231C54-3379-40BD-AD41-CC0F6387BC7E, Mẫu ngày: DAILY, Ca: 12:00 - 13:00)
+[INFO] Tests run: 112, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.35 s -- in com.englishcenter.admission.service.AdmissionPostgresTest
+[INFO] Running com.englishcenter.admission.service.AccountMailServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.englishcenter.admission.service.AccountMailServiceTest
+[INFO] Running com.englishcenter.admission.security.WebhookSecurityTest
+2026-12-02T12:46:38.256+07:00  INFO 18663 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.englishcenter.admission.security.WebhookSecurityTest]: WebhookSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T12:46:38.264+07:00  INFO 18663 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.englishcenter.admission.AdmissionApplication for test class com.englishcenter.admission.security.WebhookSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-02T12:46:38.274+07:00  INFO 18663 --- [           main] c.e.a.security.WebhookSecurityTest       : Starting WebhookSecurityTest using Java 21.0.13.1 with PID 18663 (started by tamdae in /tmp/admission-backend-test)
+2026-12-02T12:46:38.274+07:00  INFO 18663 --- [           main] c.e.a.security.WebhookSecurityTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T12:46:38.464+07:00  INFO 18663 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name com.englishcenter.admission.security.CustomUserDetailsService#0
+2026-12-02T12:46:38.513+07:00  INFO 18663 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T12:46:38.513+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T12:46:38.513+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T12:46:38.518+07:00  INFO 18663 --- [           main] c.e.a.security.WebhookSecurityTest       : Started WebhookSecurityTest in 0.251 seconds (process running for 39.061)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.297 s -- in com.englishcenter.admission.security.WebhookSecurityTest
+[INFO] Running com.englishcenter.admission.security.PlacementPublicApiTest
+2026-12-02T12:46:38.553+07:00  INFO 18663 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.englishcenter.admission.security.PlacementPublicApiTest]: PlacementPublicApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T12:46:38.555+07:00  INFO 18663 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.englishcenter.admission.AdmissionApplication for test class com.englishcenter.admission.security.PlacementPublicApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-02T12:46:38.563+07:00  INFO 18663 --- [           main] c.e.a.security.PlacementPublicApiTest    : Starting PlacementPublicApiTest using Java 21.0.13.1 with PID 18663 (started by tamdae in /tmp/admission-backend-test)
+2026-12-02T12:46:38.563+07:00  INFO 18663 --- [           main] c.e.a.security.PlacementPublicApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T12:46:38.688+07:00  INFO 18663 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name com.englishcenter.admission.security.CustomUserDetailsService#0
+2026-12-02T12:46:38.743+07:00  INFO 18663 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T12:46:38.743+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T12:46:38.743+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T12:46:38.748+07:00  INFO 18663 --- [           main] c.e.a.security.PlacementPublicApiTest    : Started PlacementPublicApiTest in 0.191 seconds (process running for 39.29)
+2026-12-02T12:46:38.761+07:00  WARN 18663 --- [           main] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Bạn không có quyền thực hiện chức năng này
+2026-12-02T12:46:38.767+07:00  WARN 18663 --- [           main] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [AUTH_FORBIDDEN] - Không được tạo lượt thi cho tài khoản khác
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in com.englishcenter.admission.security.PlacementPublicApiTest
+[INFO] Running com.englishcenter.admission.security.JwtTokenProviderTest
+2026-12-02T12:46:38.773+07:00  WARN 18663 --- [           main] c.e.admission.security.JwtTokenProvider  : Cấu trúc JWT không đúng định dạng
+2026-12-02T12:46:38.773+07:00  WARN 18663 --- [           main] c.e.admission.security.JwtTokenProvider  : Chuỗi JWT rỗng hoặc không có giá trị
+2026-12-02T12:46:38.773+07:00  WARN 18663 --- [           main] c.e.admission.security.JwtTokenProvider  : Chuỗi JWT rỗng hoặc không có giá trị
+2026-12-02T12:46:38.774+07:00  WARN 18663 --- [           main] c.e.admission.security.JwtTokenProvider  : Chữ ký JWT không hợp lệ
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.englishcenter.admission.security.JwtTokenProviderTest
+[INFO] Running com.englishcenter.admission.security.ExportHttpSecurityTest
+2026-12-02T12:46:38.775+07:00  INFO 18663 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.englishcenter.admission.security.ExportHttpSecurityTest]: ExportHttpSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T12:46:38.777+07:00  INFO 18663 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.englishcenter.admission.AdmissionApplication for test class com.englishcenter.admission.security.ExportHttpSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-02T12:46:38.785+07:00  INFO 18663 --- [           main] c.e.a.security.ExportHttpSecurityTest    : Starting ExportHttpSecurityTest using Java 21.0.13.1 with PID 18663 (started by tamdae in /tmp/admission-backend-test)
+2026-12-02T12:46:38.785+07:00  INFO 18663 --- [           main] c.e.a.security.ExportHttpSecurityTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T12:46:38.903+07:00  INFO 18663 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name com.englishcenter.admission.security.CustomUserDetailsService#0
+2026-12-02T12:46:38.945+07:00  INFO 18663 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T12:46:38.945+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T12:46:38.945+07:00  INFO 18663 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T12:46:38.948+07:00  INFO 18663 --- [           main] c.e.a.security.ExportHttpSecurityTest    : Started ExportHttpSecurityTest in 0.17 seconds (process running for 39.491)
+2026-12-02T12:46:38.952+07:00  WARN 18663 --- [           main] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:38.954+07:00  WARN 18663 --- [           main] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+2026-12-02T12:46:38.955+07:00  WARN 18663 --- [           main] c.e.a.c.e.GlobalExceptionHandler         : Lỗi nghiệp vụ phát sinh: [ADM_VALIDATION_ERROR] - ID phải là số nguyên dương
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in com.englishcenter.admission.security.ExportHttpSecurityTest
+[INFO] Running com.englishcenter.admission.engine.ConflictEngineTest
+2026-12-02T12:46:38.960+07:00  WARN 18663 --- [           main] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột giảng viên: Giảng viên bị trùng lịch dạy với lớp 'Lớp IELTS Thầy Nam' (Mã: CLS-TEACHER-BUSY, Mẫu ngày: SAT_SUN, Ca: 14:00 - 15:30)
+2026-12-02T12:46:38.962+07:00  WARN 18663 --- [           main] c.e.admission.engine.ConflictEngine      : Phát hiện xung đột phòng học: Phòng học bị trùng lịch với lớp 'Lớp Tiếng Anh Giao Tiếp' (Mã: CLS-EXISTING, Mẫu ngày: MON_WED_FRI, Ca: 08:00 - 09:30)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.englishcenter.admission.engine.ConflictEngineTest
+[INFO] Running com.englishcenter.admission.client.InterServiceClientTest
+2026-12-02T12:46:38.969+07:00  INFO 18663 --- [           main] c.e.a.client.StudentServiceClient        : Gọi Student Service tạo hồ sơ cho user_id: 42, url: http://student-service:8082/api/student/internal/students
+2026-12-02T12:46:38.974+07:00  INFO 18663 --- [           main] c.e.a.client.StudentServiceClient        : Student Service tạo hồ sơ thành công: student_code=STU-202611-0001
+2026-12-02T12:46:38.975+07:00  INFO 18663 --- [           main] c.e.a.client.FinanceServiceClient        : Gọi Finance Service tạo hóa đơn cho enrollment_id: 100, url: http://finance-service:8084/api/finance/invoices/auto-generate
+2026-12-02T12:46:38.977+07:00  INFO 18663 --- [           main] c.e.a.client.FinanceServiceClient        : Finance Service sinh hóa đơn thành công: invoice_code=INV-202611-0001
+2026-12-02T12:46:38.978+07:00  INFO 18663 --- [           main] c.e.a.client.StudentServiceClient        : Gọi Student Service tạo hồ sơ cho user_id: 42, url: http://student-service:8082/api/student/internal/students
+2026-12-02T12:46:38.980+07:00  WARN 18663 --- [           main] c.e.a.client.StudentServiceClient        : Đồng bộ hồ sơ học viên thất bại (sẽ được thử lại sau): user_id=42, lỗi=500 Internal Server Error: [no body]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.englishcenter.admission.client.InterServiceClientTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 231, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.582 s
+[INFO] Finished at: 2026-12-02T12:46:39+07:00
+[INFO] ------------------------------------------------------------------------

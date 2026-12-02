@@ -1,0 +1,247 @@
+=== RUN: node services/admission/frontend/tests/regression.cjs ===
+2026-12-02T12:38:34+07:00
+TAP version 13
+# Subtest: Yêu cầu tiền mặt chỉ báo chờ Finance, không báo đã thu hoặc đã duyệt
+ok 1 - Yêu cầu tiền mặt chỉ báo chờ Finance, không báo đã thu hoặc đã duyệt
+  ---
+  duration_ms: 3.254169
+  type: 'test'
+  ...
+# Subtest: Danh sách thể hiện yêu cầu tiền mặt chờ đối soát và giữ trạng thái hủy hoàn phí
+ok 2 - Danh sách thể hiện yêu cầu tiền mặt chờ đối soát và giữ trạng thái hủy hoàn phí
+  ---
+  duration_ms: 1.063407
+  type: 'test'
+  ...
+# Subtest: Chỉ hiện gia hạn cho nhân viên với PENDING còn deadline hiệu lực
+ok 3 - Chỉ hiện gia hạn cho nhân viên với PENDING còn deadline hiệu lực
+  ---
+  duration_ms: 1.131715
+  type: 'test'
+  ...
+# Subtest: Gia hạn gửi lại sau mất phản hồi giữ nguyên deadline gốc và không báo thành công giả
+ok 4 - Gia hạn gửi lại sau mất phản hồi giữ nguyên deadline gốc và không báo thành công giả
+  ---
+  duration_ms: 1.198069
+  type: 'test'
+  ...
+# Subtest: Câu hỏi hiển thị question_text theo DTO thực
+ok 5 - Câu hỏi hiển thị question_text theo DTO thực
+  ---
+  duration_ms: 1.239547
+  type: 'test'
+  ...
+# Subtest: Countdown lấy giờ server, trừ độ trễ và bắt kịp khi timer bị tạm dừng
+ok 6 - Countdown lấy giờ server, trừ độ trễ và bắt kịp khi timer bị tạm dừng
+  ---
+  duration_ms: 1.648925
+  type: 'test'
+  ...
+# Subtest: Response đến khi đã hết giờ sẽ khóa ngay và không gửi bài nộp
+ok 7 - Response đến khi đã hết giờ sẽ khóa ngay và không gửi bài nộp
+  ---
+  duration_ms: 1.859271
+  type: 'test'
+  ...
+# Subtest: Refresh lấy cùng lượt và khôi phục đáp án trong tab với deadline hiện tại
+ok 8 - Refresh lấy cùng lượt và khôi phục đáp án trong tab với deadline hiện tại
+  ---
+  duration_ms: 6.59479
+  type: 'test'
+  ...
+# Subtest: Lỗi gửi bài khi còn hạn giữ countdown và cho phép thử lại
+ok 9 - Lỗi gửi bài khi còn hạn giữ countdown và cho phép thử lại
+  ---
+  duration_ms: 1.215872
+  type: 'test'
+  ...
+# Subtest: Server báo lượt hết hạn khi UI còn giờ thì khóa lượt khi kiểm tra lại
+ok 10 - Server báo lượt hết hạn khi UI còn giờ thì khóa lượt khi kiểm tra lại
+  ---
+  duration_ms: 1.066822
+  type: 'test'
+  ...
+# Subtest: Gửi sát hạn chỉ một lần và chờ kết quả server qua mốc 0
+ok 11 - Gửi sát hạn chỉ một lần và chờ kết quả server qua mốc 0
+  ---
+  duration_ms: 1.567713
+  type: 'test'
+  ...
+# Subtest: Tên khóa học không được thực thi HTML trong bảng và dropdown
+ok 12 - Tên khóa học không được thực thi HTML trong bảng và dropdown
+  ---
+  duration_ms: 0.895912
+  type: 'test'
+  ...
+# Subtest: Học vụ tải được giáo viên qua API lookup, không gọi danh sách người dùng Admin
+ok 13 - Học vụ tải được giáo viên qua API lookup, không gọi danh sách người dùng Admin
+  ---
+  duration_ms: 0.962458
+  type: 'test'
+  ...
+# Subtest: 401 đăng nhập không gọi logout/redirect của shared wrapper
+ok 14 - 401 đăng nhập không gọi logout/redirect của shared wrapper
+  ---
+  duration_ms: 0.956004
+  type: 'test'
+  ...
+# Subtest: Nút đăng ký lớp đề xuất dùng class_id, không ghép tên lớp vào JavaScript
+ok 15 - Nút đăng ký lớp đề xuất dùng class_id, không ghép tên lớp vào JavaScript
+  ---
+  duration_ms: 0.650741
+  type: 'test'
+  ...
+# Subtest: BI hiển thị KPI API và N/A, không suy ra tiền từ APPROVED/CASH
+ok 16 - BI hiển thị KPI API và N/A, không suy ra tiền từ APPROVED/CASH
+  ---
+  duration_ms: 1.471953
+  type: 'test'
+  ...
+# Subtest: BI ADMIN hiển thị login thật từ API, lỗi không giữ lại số cũ
+ok 17 - BI ADMIN hiển thị login thật từ API, lỗi không giữ lại số cũ
+  ---
+  duration_ms: 0.873059
+  type: 'test'
+  ...
+# Subtest: BI response bộ lọc cũ đến muộn không được ghi đè kết quả mới
+ok 18 - BI response bộ lọc cũ đến muộn không được ghi đè kết quả mới
+  ---
+  duration_ms: 0.750248
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37.894209
+
+=== RUN: node services/admission/frontend/tests/session.cjs ===
+2026-12-02T12:38:34+07:00
+TAP version 13
+# Subtest: Login hợp lệ lưu cặp token theo tab và chuẩn hóa user_id
+ok 1 - Login hợp lệ lưu cặp token theo tab và chuẩn hóa user_id
+  ---
+  duration_ms: 48.866817
+  type: 'test'
+  ...
+# Subtest: Nhân sự lần đầu ở màn đổi mật khẩu rồi phải đăng nhập lại
+ok 2 - Nhân sự lần đầu ở màn đổi mật khẩu rồi phải đăng nhập lại
+  ---
+  duration_ms: 2.73257
+  type: 'test'
+  ...
+# Subtest: Login thiếu token hoặc user không lưu phiên và không redirect thành công
+ok 3 - Login thiếu token hoặc user không lưu phiên và không redirect thành công
+  ---
+  duration_ms: 3.755731
+  type: 'test'
+  ...
+# Subtest: Login 401, 403 hoặc 500 hiện lỗi tại form, không refresh hoặc logout
+ok 4 - Login 401, 403 hoặc 500 hiện lỗi tại form, không refresh hoặc logout
+  ---
+  duration_ms: 3.185981
+  type: 'test'
+  ...
+# Subtest: Hai API 401 cùng dùng một lần rotation rồi retry với access token mới
+ok 5 - Hai API 401 cùng dùng một lần rotation rồi retry với access token mới
+  ---
+  duration_ms: 4.421381
+  type: 'test'
+  ...
+# Subtest: 403 giữ phiên và thông báo lỗi quyền, không rotation
+ok 6 - 403 giữ phiên và thông báo lỗi quyền, không rotation
+  ---
+  duration_ms: 4.320881
+  type: 'test'
+  ...
+# Subtest: Đổi mật khẩu sai mật khẩu hiện tại giữ phiên và không gửi lại request
+ok 7 - Đổi mật khẩu sai mật khẩu hiện tại giữ phiên và không gửi lại request
+  ---
+  duration_ms: 1.68813
+  type: 'test'
+  ...
+# Subtest: Logout thu hồi refresh token và xóa phiên phía trình duyệt
+ok 8 - Logout thu hồi refresh token và xóa phiên phía trình duyệt
+  ---
+  duration_ms: 1.999514
+  type: 'test'
+  ...
+# Subtest: API với access hợp lệ dùng token hiện hành, không refresh
+ok 9 - API với access hợp lệ dùng token hiện hành, không refresh
+  ---
+  duration_ms: 1.458888
+  type: 'test'
+  ...
+# Subtest: Access hết hạn không được gửi; retry 401 sau rotation kết thúc phiên
+ok 10 - Access hết hạn không được gửi; retry 401 sau rotation kết thúc phiên
+  ---
+  duration_ms: 1.914694
+  type: 'test'
+  ...
+# Subtest: Refresh lỗi mạng, bị revoke hoặc payload sai thì xóa phiên, không lặp request
+ok 11 - Refresh lỗi mạng, bị revoke hoặc payload sai thì xóa phiên, không lặp request
+  ---
+  duration_ms: 4.924575
+  type: 'test'
+  ...
+# Subtest: 401 đến muộn dùng cặp đã rotate, rồi lần rotation tiếp theo dùng refresh token mới
+ok 12 - 401 đến muộn dùng cặp đã rotate, rồi lần rotation tiếp theo dùng refresh token mới
+  ---
+  duration_ms: 2.513949
+  type: 'test'
+  ...
+# Subtest: Logout access hết hạn xoay vòng một lần rồi thu hồi cặp mới
+ok 13 - Logout access hết hạn xoay vòng một lần rồi thu hồi cặp mới
+  ---
+  duration_ms: 2.461291
+  type: 'test'
+  ...
+# Subtest: Logout offline xóa local ngay và giữ thông báo chưa xác nhận máy chủ
+ok 14 - Logout offline xóa local ngay và giữ thông báo chưa xác nhận máy chủ
+  ---
+  duration_ms: 1.410107
+  type: 'test'
+  ...
+# Subtest: Logout chờ rotation đang gửi và chỉ dùng cặp mới để revoke, response cũ không mở lại UI
+ok 15 - Logout chờ rotation đang gửi và chỉ dùng cặp mới để revoke, response cũ không mở lại UI
+  ---
+  duration_ms: 2.67934
+  type: 'test'
+  ...
+# Subtest: Hai tab giữ cùng snapshot logout một lần, không trao đổi token qua localStorage
+ok 16 - Hai tab giữ cùng snapshot logout một lần, không trao đổi token qua localStorage
+  ---
+  duration_ms: 2.605431
+  type: 'test'
+  ...
+# Subtest: Marker pending còn lại sau tab gián đoạn ngăn gửi lại refresh token cũ
+ok 17 - Marker pending còn lại sau tab gián đoạn ngăn gửi lại refresh token cũ
+  ---
+  duration_ms: 1.472364
+  type: 'test'
+  ...
+# Subtest: Trình duyệt thiếu Web Locks không gửi refresh có nguy cơ replay
+ok 18 - Trình duyệt thiếu Web Locks không gửi refresh có nguy cơ replay
+  ---
+  duration_ms: 2.403843
+  type: 'test'
+  ...
+# Subtest: Response rotation từ phiên trước không ghi đè lần đăng nhập mới
+ok 19 - Response rotation từ phiên trước không ghi đè lần đăng nhập mới
+  ---
+  duration_ms: 3.732055
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.57625
