@@ -5,6 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from ..clients.admission import get_teacher_class_ids, verify_class_and_teacher
 from ..clients.student import resolve_student_id_by_user_id, verify_student_studying
+from ..config import settings
 from ..database import get_db
 from ..deps import AppError, CurrentUser, get_current_user, require_role
 from ..models import Grade
@@ -66,7 +67,14 @@ def list_grades(
             verify_class_and_teacher(class_id, current_user)
         else:
             teacher_class_ids = get_teacher_class_ids(current_user.user_id)
-            if teacher_class_ids is not None:
+            if teacher_class_ids is None:
+                if settings.STRICT_INTERNAL_VERIFY:
+                    raise AppError(
+                        status.HTTP_503_SERVICE_UNAVAILABLE,
+                        "LRN_ADMISSION_UNAVAILABLE",
+                        "Không thể xác minh danh sách lớp phụ trách từ Admission Service",
+                    )
+            else:
                 if not teacher_class_ids:
                     return {
                         "success": True,
@@ -133,17 +141,24 @@ def create_grade(
     4. Không trùng (class_id, student_id, assessment_name) (INV-LRN-06).
     """
     # Bước 1: Kiểm tra INV-LRN-01 & weight
-    if payload.max_score <= 0 or payload.score < 0 or payload.score > payload.max_score:
+    if (
+        payload.max_score < Decimal("0.01")
+        or payload.max_score > Decimal("999.99")
+        or payload.score < Decimal("0")
+        or payload.score > payload.max_score
+    ):
         raise AppError(
             status.HTTP_400_BAD_REQUEST,
             "LRN_INVALID_SCORE",
             "Điểm số phải thỏa mãn 0 <= score <= max_score và max_score > 0 (INV-LRN-01)",
         )
-    if payload.weight is not None and (payload.weight <= 0 or payload.weight > 1):
+    if payload.weight is not None and (
+        payload.weight < Decimal("0.01") or payload.weight > Decimal("1")
+    ):
         raise AppError(
             status.HTTP_400_BAD_REQUEST,
             "LRN_INVALID_WEIGHT",
-            "Trọng số weight phải nằm trong khoảng (0, 1]",
+            "Trọng số weight phải nằm trong khoảng [0.01, 1.00]",
         )
 
     # Bước 2: Xác minh lớp tồn tại & nếu role == TEACHER phải dạy lớp này (INV-LRN-03 / INV-SEC-02)
@@ -169,13 +184,14 @@ def create_grade(
             f"Đầu điểm '{payload.assessment_name}' đã tồn tại cho học viên {payload.student_id} trong lớp {payload.class_id} (INV-LRN-06)",
         )
 
+    effective_weight = payload.weight if payload.weight is not None else Decimal("1.0")
     new_grade = Grade(
         class_id=payload.class_id,
         student_id=payload.student_id,
         assessment_name=payload.assessment_name,
         score=payload.score,
         max_score=payload.max_score,
-        weight=payload.weight,
+        weight=effective_weight,
         feedback=payload.feedback,
         graded_by=current_user.user_id,
     )
@@ -219,27 +235,34 @@ def update_grade(
             f"Không tìm thấy bản ghi điểm theo ID {grade_id}",
         )
 
-    # Bước 2: Kiểm tra INV-LRN-01 & weight
+    # Bước 2: Xác minh lớp & giáo viên phụ trách lớp trước khi xử lý thay đổi (INV-LRN-03)
+    verify_class_and_teacher(grade.class_id, current_user, forbid_completed=True)
+
+    # Bước 3: Kiểm tra INV-LRN-01 & weight
     target_max = (
         payload.max_score
         if payload.max_score is not None
         else Decimal(str(grade.max_score))
     )
-    if target_max <= 0 or payload.score < 0 or payload.score > target_max:
+    if (
+        target_max < Decimal("0.01")
+        or target_max > Decimal("999.99")
+        or payload.score < Decimal("0")
+        or payload.score > target_max
+    ):
         raise AppError(
             status.HTTP_400_BAD_REQUEST,
             "LRN_INVALID_SCORE",
             "Điểm số phải thỏa mãn 0 <= score <= max_score và max_score > 0 (INV-LRN-01)",
         )
-    if payload.weight is not None and (payload.weight <= 0 or payload.weight > 1):
+    if payload.weight is not None and (
+        payload.weight < Decimal("0.01") or payload.weight > Decimal("1")
+    ):
         raise AppError(
             status.HTTP_400_BAD_REQUEST,
             "LRN_INVALID_WEIGHT",
-            "Trọng số weight phải nằm trong khoảng (0, 1]",
+            "Trọng số weight phải nằm trong khoảng [0.01, 1.00]",
         )
-
-    # Bước 3: Xác minh lớp & giáo viên phụ trách lớp (INV-LRN-03)
-    verify_class_and_teacher(grade.class_id, current_user, forbid_completed=True)
 
     # Bước 4: Cập nhật bản ghi trong transaction
     grade.score = payload.score

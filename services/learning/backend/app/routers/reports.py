@@ -4,6 +4,7 @@ from sqlalchemy import bindparam, text
 from sqlalchemy.orm import Session
 from ..clients.admission import get_teacher_class_ids, verify_class_and_teacher
 from ..clients.student import resolve_student_id_by_user_id
+from ..config import settings
 from ..database import get_db
 from ..deps import AppError, CurrentUser, get_current_user, require_role
 
@@ -130,7 +131,14 @@ def get_student_summary_report(
                 verify_class_and_teacher(class_id, current_user)
             else:
                 teacher_class_ids = get_teacher_class_ids(current_user.user_id)
-                if teacher_class_ids is not None:
+                if teacher_class_ids is None:
+                    if settings.STRICT_INTERNAL_VERIFY:
+                        raise AppError(
+                            status.HTTP_503_SERVICE_UNAVAILABLE,
+                            "LRN_ADMISSION_UNAVAILABLE",
+                            "Không thể xác minh danh sách lớp phụ trách từ Admission Service",
+                        )
+                else:
                     if not teacher_class_ids:
                         return {
                             "success": True,
