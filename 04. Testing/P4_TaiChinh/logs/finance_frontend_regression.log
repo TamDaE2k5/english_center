@@ -1,0 +1,28 @@
+﻿TAP version 13
+# Subtest: Tên khóa học và ghi chú biểu phí được escape HTML chống XSS trong tuition.html
+ok 1 - Tên khóa học và ghi chú biểu phí được escape HTML chống XSS trong tuition.html
+  ---
+  duration_ms: 17.4658
+  type: 'test'
+  ...
+# Subtest: Danh sách hóa đơn hiển thị đúng trạng thái và escape mã hóa đơn trong invoices.html
+ok 2 - Danh sách hóa đơn hiển thị đúng trạng thái và escape mã hóa đơn trong invoices.html
+  ---
+  duration_ms: 6.5348
+  type: 'test'
+  ...
+# Subtest: Dashboard BI Tài chính hiển thị đúng KPI thực thu, dư nợ chờ thu và chặn response cũ
+ok 3 - Dashboard BI Tài chính hiển thị đúng KPI thực thu, dư nợ chờ thu và chặn response cũ
+  ---
+  duration_ms: 3.7735
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.9237

@@ -1,0 +1,15 @@
+﻿ec-student  | INFO:     Will watch for changes in these directories: ['/app']
+ec-student  | INFO:     Uvicorn running on http://0.0.0.0:8082 (Press CTRL+C to quit)
+ec-student  | INFO:     Started reloader process [1] using WatchFiles
+ec-student  | INFO:     Started server process [7]
+ec-student  | INFO:     Waiting for application startup.
+ec-student  | INFO:     Application startup complete.
+ec-student  | INFO:     172.20.0.7:56756 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.3:52798 - "POST /api/student/internal/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.7:56758 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.7:56774 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.7:56782 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.7:56784 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.3:52798 - "POST /api/student/internal/students HTTP/1.1" 201 Created
+ec-student  | INFO:     172.20.0.7:56792 - "GET /api/student/students HTTP/1.1" 200 OK
+ec-student  | INFO:     172.20.0.7:56802 - "GET /api/student/students HTTP/1.1" 200 OK

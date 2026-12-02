@@ -1,29 +1,23 @@
-import os
-from datetime import date
-from typing import List, Optional
-from fastapi import FastAPI, HTTPException, status
+"""
+main.py - Khoi tao FastAPI App cho Student Microservice (Port 8082).
+Bao gom: CORS, Global Exception Handlers chuan JSON, Health Check va dang ky cac Router.
+"""
+
+from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-# Config & Environment
-DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "postgres_secret_password")
-DB_HOST = os.getenv("DB_HOST", "postgres")
-DB_PORT = os.getenv("DB_PORT", "5432")
-DB_NAME = os.getenv("DB_NAME", "english_center")
+from auth import StudentException
+from routers import attendance, internal, status_requests, students
+from utils import success_response
 
-DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-
-# SQLAlchemy Setup (schema = student)
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"options": "-csearch_path=student,public"}
+app = FastAPI(
+    title="Student Microservice",
+    description="Phan he Quan ly Ho so Hoc vien, Diem danh va Yeu cau Hoc vu (Schema: student, Port: 8082)",
+    version="1.1.0",
 )
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-app = FastAPI(title="Student Microservice", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,85 +27,113 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Pydantic Schemas
-class StudentCreate(BaseModel):
-    full_name: str
-    email: str
-    phone: Optional[str] = None
-    date_of_birth: Optional[date] = None
-    address: Optional[str] = None
-    status: Optional[str] = "STUDYING"
 
-class AttendanceCreate(BaseModel):
-    class_id: int
-    student_id: int
-    session_date: date
-    status: str = "PRESENT"
-    notes: Optional[str] = None
+@app.exception_handler(StudentException)
+async def student_exception_handler(request: Request, exc: StudentException):
+    """
+    Bat ngoai le nghiep vu StudentException va tra ve JSON chuan {success: false, error: {code, message}}.
+    """
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": {
+                "code": exc.code,
+                "message": exc.message,
+            },
+        },
+    )
 
-# --- Endpoints ---
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    """
+    Bat tat ca HTTPException mac dinh cua FastAPI/Starlette (404, 405, 401...) de dong bo dinh dang JSON.
+    """
+    status_code_map = {
+        400: "STU_BAD_REQUEST",
+        401: "AUTH_UNAUTHORIZED",
+        403: "STU_FORBIDDEN",
+        404: "STU_NOT_FOUND",
+        405: "STU_METHOD_NOT_ALLOWED",
+        409: "STU_CONFLICT",
+        422: "STU_VALIDATION_ERROR",
+    }
+    error_code = status_code_map.get(exc.status_code, "STU_HTTP_ERROR")
+    detail = exc.detail
+    if isinstance(detail, dict) and "code" in detail and "message" in detail:
+        error_code = str(detail["code"])
+        message = str(detail["message"])
+    else:
+        message = str(detail) if detail else "Yeu cau khong hop le"
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": {
+                "code": error_code,
+                "message": message,
+            },
+        },
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    """
+    Bat loi kiem tra du lieu dau vao Pydantic va tra ve HTTP 400 chuan API Contract.
+    """
+    errors = exc.errors()
+    first_error = errors[0] if errors else {}
+    loc_parts = [str(part) for part in first_error.get("loc", []) if part != "body"]
+    field_name = ".".join(loc_parts) if loc_parts else "payload"
+    msg = str(first_error.get("msg", "Du lieu dau vao khong hop le"))
+    if msg.startswith("Value error, "):
+        msg = msg.replace("Value error, ", "", 1)
+
+    return JSONResponse(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        content={
+            "success": False,
+            "error": {
+                "code": "STU_VALIDATION_ERROR",
+                "message": f"Truong '{field_name}': {msg}",
+            },
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    """
+    Bat loi he thong chua duoc xu ly, tuyet doi khong de lo Python StackTrace ra client.
+    """
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={
+            "success": False,
+            "error": {
+                "code": "STU_INTERNAL_ERROR",
+                "message": "Da xay ra loi he thong tai Student Service",
+            },
+        },
+    )
+
 
 @app.get("/api/student/health")
 def health_check():
-    return {
-        "status": "UP",
-        "service": "student-service",
-        "framework": "FastAPI (Python 3.11+)"
-    }
+    """
+    Kiem tra tinh trang hoat dong cua Student Service.
+    """
+    return success_response(
+        {"status": "UP", "service": "student-service", "framework": "FastAPI"},
+        "He thong Student Service dang hoat dong",
+    )
 
-@app.get("/api/student/students")
-def get_students():
-    with SessionLocal() as session:
-        query = text("""
-            SELECT id, user_id, full_name, email, phone, date_of_birth, address, status, created_at 
-            FROM student.students 
-            ORDER BY id ASC
-        """)
-        rows = session.execute(query).mappings().all()
-        return {
-            "success": True,
-            "data": [dict(r) for r in rows]
-        }
 
-@app.post("/api/student/students", status_code=status.HTTP_201_CREATED)
-def create_student(student: StudentCreate):
-    with SessionLocal() as session:
-        query = text("""
-            INSERT INTO student.students (full_name, email, phone, date_of_birth, address, status)
-            VALUES (:full_name, :email, :phone, :date_of_birth, :address, :status)
-            RETURNING id, full_name, email, phone, status
-        """)
-        row = session.execute(query, student.model_dump()).mappings().first()
-        session.commit()
-        return {
-            "success": True,
-            "message": "Thêm học viên thành công",
-            "data": dict(row)
-        }
-
-@app.get("/api/student/attendance")
-def get_attendance(class_id: Optional[int] = None):
-    with SessionLocal() as session:
-        if class_id:
-            query = text("""
-                SELECT a.id, a.class_id, a.student_id, s.full_name as student_name, 
-                       a.session_date, a.status, a.notes
-                FROM student.attendance a
-                JOIN student.students s ON a.student_id = s.id
-                WHERE a.class_id = :class_id
-                ORDER BY a.session_date DESC
-            """)
-            rows = session.execute(query, {"class_id": class_id}).mappings().all()
-        else:
-            query = text("""
-                SELECT a.id, a.class_id, a.student_id, s.full_name as student_name, 
-                       a.session_date, a.status, a.notes
-                FROM student.attendance a
-                JOIN student.students s ON a.student_id = s.id
-                ORDER BY a.session_date DESC
-            """)
-            rows = session.execute(query).mappings().all()
-        return {
-            "success": True,
-            "data": [dict(r) for r in rows]
-        }
+# Dang ky cac Router chinh (khong trung lap)
+app.include_router(students.router, prefix="/api/student", tags=["Students"])
+app.include_router(attendance.router, prefix="/api/student", tags=["Attendance"])
+app.include_router(status_requests.router, prefix="/api/student", tags=["Status Requests"])
+app.include_router(internal.router, prefix="/api/student", tags=["Internal"])

@@ -1,27 +1,21 @@
-import os
-from datetime import date
-from typing import List, Optional
-from fastapi import FastAPI, HTTPException, status
+import logging
+from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "postgres_secret_password")
-DB_HOST = os.getenv("DB_HOST", "postgres")
-DB_PORT = os.getenv("DB_PORT", "5432")
-DB_NAME = os.getenv("DB_NAME", "english_center")
+from auth import FinanceException
+from routers import bi, invoices, payments, refunds, vouchers, wallets
 
-DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+logger = logging.getLogger("finance-service")
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"options": "-csearch_path=finance,public"}
+app = FastAPI(
+    title="Finance Microservice",
+    version="2.0.0",
+    description="Phân hệ Quản lý Tài chính & Học phí (Schema: finance, Port: 8084)",
 )
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-app = FastAPI(title="Finance Microservice", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,89 +25,129 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-class InvoiceCreate(BaseModel):
-    invoice_code: str
-    student_id: int
-    enrollment_id: Optional[int] = None
-    amount: float
-    due_date: Optional[date] = None
+app.include_router(vouchers.router)
+app.include_router(invoices.router)
+app.include_router(payments.router)
+app.include_router(wallets.router)
+app.include_router(refunds.router)
+app.include_router(bi.router)
 
-class PaymentCreate(BaseModel):
-    invoice_id: int
-    amount: float
-    payment_method: str = "BANK_TRANSFER"
-    transaction_ref: Optional[str] = None
 
-@app.get("/api/finance/health")
-def health_check():
+@app.exception_handler(FinanceException)
+async def finance_exception_handler(request: Request, exc: FinanceException):
+    """Bắt ngoại lệ nghiệp vụ FinanceException và trả về format JSON chuẩn."""
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": {
+                "code": exc.code,
+                "message": exc.message,
+            },
+        },
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    """Bắt các lỗi HTTP chuẩn (404, 405, ...) và chuẩn hóa thành cấu trúc JSON thống nhất."""
+    code_map = {
+        400: "FIN_BAD_REQUEST",
+        401: "AUTH_UNAUTHORIZED",
+        403: "AUTH_FORBIDDEN",
+        404: "FIN_NOT_FOUND",
+        405: "FIN_METHOD_NOT_ALLOWED",
+        409: "FIN_CONFLICT",
+    }
+    error_code = code_map.get(exc.status_code, "FIN_HTTP_ERROR")
+    detail = exc.detail
+    if isinstance(detail, dict) and "code" in detail and "message" in detail:
+        error_code = detail["code"]
+        message = detail["message"]
+    else:
+        message = str(detail) if detail else "Yêu cầu không hợp lệ"
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": {
+                "code": error_code,
+                "message": message,
+            },
+        },
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    """Bắt lỗi validate Pydantic đầu vào và trả về thông báo lỗi chuẩn snake_case."""
+    errors = exc.errors()
+    if errors:
+        first_err = errors[0]
+        field = ".".join(str(loc) for loc in first_err.get("loc", []) if loc != "body")
+        error_msg = first_err.get("msg", "Dữ liệu đầu vào không hợp lệ")
+    else:
+        field = ""
+        error_msg = "Dữ liệu đầu vào không hợp lệ"
+
+    error_code = "FIN_VALIDATION_ERROR"
+    if "Value error," in error_msg:
+        error_msg = error_msg.replace("Value error, ", "")
+    if ":" in error_msg and error_msg.split(":")[0].startswith("FIN_"):
+        parts = error_msg.split(":", 1)
+        error_code = parts[0].strip()
+        error_msg = parts[1].strip()
+    elif field:
+        error_msg = f"Trường '{field}': {error_msg}"
+
+    return JSONResponse(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        content={
+            "success": False,
+            "error": {
+                "code": error_code,
+                "message": error_msg,
+            },
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    """Chặn rò rỉ Python stacktrace 500 ra client khi xảy ra lỗi hệ thống ngoài dự kiến."""
+    logger.exception("Lỗi hệ thống chưa xử lý tại %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={
+            "success": False,
+            "error": {
+                "code": "FIN_INTERNAL_ERROR",
+                "message": "Lỗi hệ thống nội bộ tại Finance Service",
+            },
+        },
+    )
+
+
+@app.get("/")
+def root_health():
+    """Endpoint kiểm tra trạng thái service tại root."""
     return {
         "status": "UP",
         "service": "finance-service",
-        "framework": "FastAPI (Python 3.11+)"
+        "port": 8084,
     }
 
-@app.get("/api/finance/invoices")
-def get_invoices(student_id: Optional[int] = None):
-    with SessionLocal() as session:
-        if student_id:
-            query = text("SELECT * FROM finance.invoices WHERE student_id = :student_id ORDER BY created_at DESC")
-            rows = session.execute(query, {"student_id": student_id}).mappings().all()
-        else:
-            query = text("SELECT * FROM finance.invoices ORDER BY created_at DESC")
-            rows = session.execute(query).mappings().all()
-        return {
-            "success": True,
-            "data": [dict(r) for r in rows]
-        }
 
-@app.post("/api/finance/invoices", status_code=status.HTTP_201_CREATED)
-def create_invoice(inv: InvoiceCreate):
-    with SessionLocal() as session:
-        query = text("""
-            INSERT INTO finance.invoices (invoice_code, student_id, enrollment_id, amount, status, due_date)
-            VALUES (:invoice_code, :student_id, :enrollment_id, :amount, 'UNPAID', :due_date)
-            RETURNING id, invoice_code, student_id, amount, status
-        """)
-        row = session.execute(query, inv.model_dump()).mappings().first()
-        session.commit()
-        return {
-            "success": True,
-            "message": "Tạo hóa đơn thành công",
-            "data": dict(row)
-        }
-
-@app.get("/api/finance/payments")
-def get_payments(invoice_id: Optional[int] = None):
-    with SessionLocal() as session:
-        if invoice_id:
-            query = text("SELECT * FROM finance.payments WHERE invoice_id = :invoice_id ORDER BY paid_at DESC")
-            rows = session.execute(query, {"invoice_id": invoice_id}).mappings().all()
-        else:
-            query = text("SELECT * FROM finance.payments ORDER BY paid_at DESC")
-            rows = session.execute(query).mappings().all()
-        return {
-            "success": True,
-            "data": [dict(r) for r in rows]
-        }
-
-@app.post("/api/finance/payments", status_code=status.HTTP_201_CREATED)
-def make_payment(payment: PaymentCreate):
-    with SessionLocal() as session:
-        # Ghi nhận thanh toán
-        query = text("""
-            INSERT INTO finance.payments (invoice_id, amount, payment_method, transaction_ref)
-            VALUES (:invoice_id, :amount, :payment_method, :transaction_ref)
-            RETURNING id, invoice_id, amount, paid_at
-        """)
-        row = session.execute(query, payment.model_dump()).mappings().first()
-        
-        # Cập nhật hóa đơn thành PAID
-        update_inv = text("UPDATE finance.invoices SET status = 'PAID' WHERE id = :invoice_id")
-        session.execute(update_inv, {"invoice_id": payment.invoice_id})
-        
-        session.commit()
-        return {
-            "success": True,
-            "message": "Ghi nhận thanh toán thành công",
-            "data": dict(row)
-        }
+@app.get("/api/finance/health")
+def health_check():
+    """Endpoint health check định tuyến qua Nginx Gateway theo chuẩn ApiResponse."""
+    return {
+        "success": True,
+        "data": {
+            "status": "UP",
+            "service": "finance-service",
+            "framework": "FastAPI (Python 3.11+)",
+        },
+        "message": "Finance Service đang hoạt động",
+    }

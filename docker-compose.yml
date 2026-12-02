@@ -40,7 +40,11 @@ services:
       DB_USER: ${DB_USER:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres_secret_password}
       JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_english_center_2026_change_in_production}
+      INTERNAL_SECRET_KEY: ${INTERNAL_SECRET_KEY:-dev-internal-secret-key}
       PORT_ADMISSION: 8081
+      ADMISSION_STUDENT_SYNC_ENABLED: ${ADMISSION_STUDENT_SYNC_ENABLED:-true}
+      ADMISSION_STUDENT_SYNC_IDEMPOTENCY_VERIFIED: ${ADMISSION_STUDENT_SYNC_IDEMPOTENCY_VERIFIED:-true}
+      ADMISSION_STUDENT_SYNC_POLL_MS: ${ADMISSION_STUDENT_SYNC_POLL_MS:-2000}
     depends_on:
       postgres:
         condition: service_healthy
@@ -62,7 +66,9 @@ services:
       DB_NAME: ${DB_NAME:-english_center}
       DB_USER: ${DB_USER:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres_secret_password}
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres_secret_password}@postgres:5432/${DB_NAME:-english_center}
       JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_english_center_2026_change_in_production}
+      INTERNAL_SECRET_KEY: ${INTERNAL_SECRET_KEY:-dev-internal-secret-key}
     volumes:
       - ./services/student/backend:/app
     depends_on:
@@ -86,7 +92,13 @@ services:
       DB_NAME: ${DB_NAME:-english_center}
       DB_USER: ${DB_USER:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres_secret_password}
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres_secret_password}@postgres:5432/${DB_NAME:-english_center}
       JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_english_center_2026_change_in_production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      INTERNAL_SECRET_KEY: ${INTERNAL_SECRET_KEY:-dev-internal-secret-key}
+      STRICT_INTERNAL_VERIFY: ${STRICT_INTERNAL_VERIFY:-false}
+      ADMISSION_SERVICE_URL: ${ADMISSION_SERVICE_URL:-http://admission-service:8081}
+      STUDENT_SERVICE_URL: ${STUDENT_SERVICE_URL:-http://student-service:8082}
     volumes:
       - ./services/learning/backend:/app
     depends_on:
@@ -110,7 +122,9 @@ services:
       DB_NAME: ${DB_NAME:-english_center}
       DB_USER: ${DB_USER:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:-postgres_secret_password}
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres_secret_password}@postgres:5432/${DB_NAME:-english_center}
       JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_english_center_2026_change_in_production}
+      INTERNAL_SECRET_KEY: ${INTERNAL_SECRET_KEY:-dev-internal-secret-key}
     volumes:
       - ./services/finance/backend:/app
     depends_on:
